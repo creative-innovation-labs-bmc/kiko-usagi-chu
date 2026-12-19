@@ -1,19 +1,1851 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KIKO USAGI CHU!</title>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>KIKO USAGI CHU! — Armored Rabbit Chu! · Production Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#373A36;color:#f2e8d4;font-family:Arial,Helvetica,sans-serif}
-.hero{position:relative;aspect-ratio:16/9;background:#2b2e2a;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.hero h1{position:absolute;left:4%;top:8%;font-size:clamp(44px,9vw,130px);line-height:.9;margin:0;text-shadow:4px 4px 0 #b33}
-section{max-width:1200px;margin:auto;padding:48px 20px}img.full{width:100%;border:2px solid #777}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.grid img{width:100%}
-a{color:#ffb59d}
-</style></head><body>
-<div class="hero"><img src="assets/key-art.jpg?v=2" alt="Chu Bunny on the red wedge bike"><h1>KIKO<br>USAGI<br>CHU!</h1></div>
-<section><h2>Opening storyboard</h2><img class="full" src="assets/storyboard.jpg?v=2" alt="12 panel storyboard"></section>
-<section><h2>Mechanical transformation staging</h2><p>Wheels split in place, legs deploy together, swing arms carry the shells. Nothing floats, nothing vanishes.</p><img class="full" src="assets/staging.jpg?v=2" alt="Isometric transformation staging"></section>
-<section><h2>Design sheets</h2><div class="grid">
-<img src="assets/character.jpg?v=2" alt="Character turnaround"><img src="assets/bike.jpg?v=2" alt="Bike turnaround">
-<img src="assets/suit.jpg?v=2" alt="Suit turnaround"><img src="assets/scale-lock.jpg?v=2" alt="Cockpit scale lock"></div></section>
-<section><h2>Remake it</h2><p>Full instructions and the paste-ready generation prompt are in <a href="docs/REMAKE.md">docs/REMAKE.md</a>. Audio rule: foley and sound effects only, no music. Chu says "Chu!" once at the end.</p></section>
-</body></html>
+  :root{
+    --bg:#373A36; --bg2:#2E312D; --panel:#3E423C; --panel2:#454A43;
+    --line:rgba(242,232,213,.22); --line2:rgba(242,232,213,.4);
+    --cream:#F2E8D5; --cream-dim:#CFC6B2; --muted:#A9A491;
+    --rust:#C8432B; --rust-bright:#E86A4A; --pink:#F2A9A0; --ink:#1B1B1F;
+    --ok:#9BC49A; --warn:#E8B34A;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--cream);
+    font-family:"Barlow",system-ui,sans-serif; font-size:16.5px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%;display:block}
+  button{font:inherit;cursor:pointer;min-height:2.4rem}
+  a{color:var(--pink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:40;background:rgba(46,49,45,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav .brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;margin-right:10px}
+  nav .brand em{font-style:normal;color:var(--rust-bright)}
+  nav a{
+    color:var(--cream-dim);text-decoration:none;font-weight:600;font-size:.92rem;
+    padding:8px 13px;border-radius:999px;white-space:nowrap;border:1px solid transparent;
+  }
+  nav a:hover,nav a:focus-visible{color:var(--cream);border-color:var(--line2)}
+  nav .date{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);white-space:nowrap;padding-left:12px}
+
+  /* hero */
+  .hero{position:relative;border-bottom:1px solid var(--line)}
+  .hero img{width:100%;height:min(62vh,560px);object-fit:cover;object-position:center 38%}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,31,.08) 30%,rgba(46,49,45,.55) 68%,var(--bg) 100%)}
+  .hero .cap{position:absolute;left:0;right:0;bottom:0}
+  .hero .cap .wrap{padding-bottom:26px}
+  .status-line{
+    display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.04em;
+    background:rgba(27,27,31,.62);border:1px solid var(--line2);border-radius:999px;padding:6px 14px;margin-bottom:14px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .hero h1 span{color:var(--rust-bright)}
+  .hero p.lede{max-width:640px;margin:10px 0 0;font-size:1.08rem;color:#EFE6D2;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+    padding:11px 20px;border-radius:999px;border:1px solid var(--line2);color:var(--cream);
+    background:rgba(27,27,31,.55);min-height:2.75rem;
+  }
+  .btn.primary{background:var(--rust);border-color:var(--rust);color:#FFF4E6}
+  .btn:hover{filter:brightness(1.12)}
+
+  /* stat strip */
+  .stats{border-bottom:1px solid var(--line);background:var(--bg2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:18px 16px 16px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat b{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;font-weight:700;display:block;line-height:1}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  section{padding:52px 0 8px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:8px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--rust-bright);font-size:.9rem;font-weight:600}
+  .sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:700}
+  .sec-sub{color:var(--cream-dim);max-width:760px;margin:0 0 24px}
+
+  /* sheets */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .filters button{
+    background:transparent;color:var(--cream-dim);border:1px solid var(--line2);
+    border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;
+  }
+  .filters button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .sheet{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;text-align:left;color:inherit;padding:0;width:100%;
+  }
+  .sheet .thumb,.sheet .meta,.beat .meta,.swatch .meta{display:block}
+  .sheet .thumb{position:relative}
+  .sheet .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .sheet .zoom{
+    position:absolute;right:10px;bottom:10px;background:rgba(27,27,31,.72);color:var(--cream);
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;padding:5px 10px;border-radius:999px;
+  }
+  .sheet .meta{padding:16px 18px 18px}
+  .sheet h3{font-size:1.45rem;font-weight:600}
+  .sheet p{margin:6px 0 0;color:var(--cream-dim);font-size:.96rem}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .badge{
+    font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.05em;
+    text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--cream-dim);
+  }
+  .badge.lock{background:var(--rust);border-color:var(--rust);color:#FFF4E6}
+  .badge.ok{border-color:var(--ok);color:var(--ok)}
+  .badge.warn{border-color:var(--warn);color:var(--warn)}
+  .sheet[hidden]{display:none}
+
+  .refstack{
+    margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+  }
+  .refstack h3{font-size:1.3rem;margin-bottom:12px}
+  .refstack ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .refstack li{border-top:2px solid var(--rust);padding-top:10px}
+  .refstack .tag{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--rust-bright);font-weight:600}
+  .refstack b{display:block;margin:2px 0}
+  .refstack span{font-size:.9rem;color:var(--muted)}
+
+  .excluded{margin-top:22px}
+  .excluded h3{font-size:1.3rem}
+  .excluded p{color:var(--muted);margin:6px 0 14px;max-width:720px}
+  .excluded .row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .excluded figure{margin:0}
+  .excluded img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;filter:grayscale(.75) brightness(.72);border:1px solid var(--line)}
+  .excluded figcaption{font-size:.85rem;color:var(--muted);margin-top:7px}
+  .excluded figcaption b{color:var(--cream-dim);display:block;font-size:.92rem}
+
+  /* video */
+  .video-shell{background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .video-shell video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+  .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+  .beat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding:0;text-align:left;color:inherit;width:100%}
+  .beat img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .beat .meta{padding:13px 16px 15px}
+  .beat .t{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--rust-bright);font-weight:600}
+  .beat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em;margin:2px 0 3px}
+  .beat span{font-size:.92rem;color:var(--cream-dim)}
+  .beat:hover{border-color:var(--line2)}
+  .video-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .card h3{font-size:1.35rem;margin-bottom:12px}
+  table.spec{width:100%;border-collapse:collapse;font-size:.96rem}
+  table.spec td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.spec td:first-child{color:var(--muted);width:42%}
+  table.spec td:last-child{font-family:"IBM Plex Mono",monospace;font-size:.9rem;text-align:right}
+  table.spec tr:last-child td{border-bottom:none}
+  ul.qc{list-style:none;margin:0;padding:0}
+  ul.qc li{padding:6px 0 6px 30px;position:relative;color:var(--cream-dim)}
+  ul.qc li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+  ul.qc li.note::before{content:"!";color:var(--warn)}
+  details.prompt{margin-top:20px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px}
+  details.prompt summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:2.75rem;display:flex;align-items:center}
+  details.prompt blockquote{margin:0 0 14px;color:var(--cream-dim);font-size:.97rem;border-left:3px solid var(--rust);padding-left:16px}
+  .copy-btn{background:var(--cream);color:var(--ink);border:none;border-radius:999px;padding:9px 18px;font-weight:700;margin-bottom:18px}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .rule{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .rule .n{font-family:"IBM Plex Mono",monospace;color:var(--rust-bright);font-weight:600;font-size:.85rem}
+  .rule h3{font-size:1.35rem;margin:4px 0 6px}
+  .rule p{margin:0;color:var(--cream-dim);font-size:.95rem}
+  .rule.hero-rule{grid-column:span 3;background:var(--rust);border-color:var(--rust);color:#FFF4E6}
+  .rule.hero-rule p{color:#FFE3D6;max-width:820px}
+  .rule.hero-rule .n{color:#FFC9B3}
+  .rule.hero-rule h3{font-size:1.9rem}
+
+  .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
+  .swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);padding:0;text-align:left;color:inherit;width:100%}
+  .swatch i{display:block;height:56px}
+  .swatch .meta{padding:9px 12px 11px}
+  .swatch b{display:block;font-size:.9rem}
+  .swatch span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted)}
+  .palette-note{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+  .mapping{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .mapping h3{font-size:1.4rem;margin-bottom:4px}
+  .mapping p{color:var(--muted);margin:0 0 14px}
+  .map-row{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .map-row .from{font-weight:600}
+  .map-row .via{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--rust-bright);text-align:center;white-space:nowrap}
+  .map-row .to{text-align:right;color:var(--cream-dim)}
+
+  /* next steps */
+  .steps{display:grid;gap:16px}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .step .num{font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;font-weight:700;line-height:1;color:var(--rust-bright)}
+  .step h3{font-size:1.5rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .step p{margin:7px 0 0;color:var(--cream-dim);max-width:820px}
+  .step ul{margin:10px 0 0;padding-left:20px;color:var(--cream-dim)}
+  .step li{margin:4px 0}
+  .fixseq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .fixseq div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .fixseq b{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.1rem;display:block}
+  .fixseq span{font-size:.9rem;color:var(--muted)}
+  .fixseq .stage{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--rust-bright);font-weight:600}
+
+  footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2)}
+  footer .wrap{padding-top:26px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--muted);font-size:.92rem}
+  footer b{color:var(--cream)}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;z-index:100;background:#141514;display:none;flex-direction:column}
+  .lightbox.open{display:flex}
+  .lb-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .lb-bar .title{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;text-transform:uppercase;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-bar button{background:var(--panel);color:var(--cream);border:1px solid var(--line2);border-radius:999px;padding:8px 16px;font-weight:600;flex:none}
+  .lb-stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:16px}
+  .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+  .lb-stage.zoomed{align-items:flex-start;justify-content:flex-start}
+  .lb-stage.zoomed img{max-width:none;max-height:none;width:2200px;cursor:zoom-out}
+  .lb-hint{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 14px;font-family:"IBM Plex Mono",monospace}
+
+  @media (max-width:900px){
+    .sheet-grid{grid-template-columns:1fr}
+    .rules{grid-template-columns:1fr 1fr}
+    .rule.hero-rule{grid-column:span 2}
+    .refstack ol{grid-template-columns:1fr 1fr}
+    .excluded .row{grid-template-columns:1fr 1fr}
+    .video-cols{grid-template-columns:1fr}
+    .palette{grid-template-columns:repeat(3,1fr)}
+    .fixseq{grid-template-columns:1fr 1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat{padding-left:0;border-left:none}
+  }
+  @media (max-width:600px){
+    .beats{grid-template-columns:1fr}
+    .rules{grid-template-columns:1fr}
+    .rule.hero-rule{grid-column:span 1}
+    .step{grid-template-columns:1fr;gap:6px}
+    .hero{background:var(--bg2)}
+    .hero img{height:300px}
+    .hero .shade{display:none}
+    .hero .cap{position:static}
+    .hero .cap .wrap{padding-top:20px;padding-bottom:24px}
+    .hero h1{font-size:2.5rem}
+    nav .date{display:none}
+    nav .brand{display:none}
+    nav .wrap{overflow-x:visible;justify-content:space-between;gap:2px}
+    nav a{padding:8px 9px;font-size:.88rem}
+    .status-line{border-radius:18px;align-items:flex-start}
+    .status-line .dot{margin-top:5px}
+    .lb-bar{flex-wrap:wrap}
+    .lb-bar .title{flex:1 1 100%;white-space:normal}
+    .lb-bar button{flex:1}
+    .map-row{grid-template-columns:1fr;gap:2px}
+    .map-row .via{text-align:left}
+    .map-row .to{text-align:left}
+  }
+  /* story / world / opening / transform */
+  .logline{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:600;line-height:1.15;text-transform:uppercase;max-width:900px;margin:0 0 18px}
+  .logline span{color:var(--rust-bright)}
+  .story-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+  .story-body p{margin:0 0 14px;color:var(--cream-dim)}
+  .story-body p b{color:var(--cream)}
+  .timeline{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .timeline h3{font-size:1.3rem;margin-bottom:12px}
+  .timeline ol{list-style:none;margin:0;padding:0}
+  .timeline li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);color:var(--cream-dim);font-size:.95rem}
+  .timeline li:first-of-type{border-top:none}
+  .timeline .yr{font-family:"IBM Plex Mono",monospace;color:var(--rust-bright);font-weight:600}
+  .cast{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .cast .card p{margin:0;color:var(--cream-dim);font-size:.95rem}
+  .cast .card .who{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--rust-bright);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .loc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding:0;text-align:left;color:inherit;width:100%}
+  .loc img{width:100%;aspect-ratio:16/8.7;object-fit:cover}
+  .loc .meta{display:block;padding:16px 18px 18px}
+  .loc h3{font-size:1.45rem;font-weight:600}
+  .loc p{margin:6px 0 0;color:var(--cream-dim);font-size:.96rem}
+  .loc .use{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--rust-bright);font-weight:600}
+  .world-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .world-rules .card p{margin:0;color:var(--cream-dim);font-size:.94rem}
+  .op-visual{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding:0;width:100%;background:var(--ink);text-align:left}
+  .op-visual img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .op-visual .op-title{position:absolute;left:20px;bottom:16px;color:#FFF4E6;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+  .op-visual .op-title b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:700;text-transform:uppercase;line-height:.95;display:block}
+  .op-visual .op-title span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em}
+  .op-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 22px}
+  .op-meta .card p{margin:0;color:var(--cream-dim);font-size:.95rem}
+  .clips{display:grid;gap:12px}
+  .clip{display:grid;grid-template-columns:118px 1fr auto;gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+  .clip .cid{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--rust-bright)}
+  .clip .cid span{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+  .clip h3{font-size:1.35rem;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .clip p{margin:5px 0 0;color:var(--cream-dim);font-size:.95rem;max-width:760px}
+  .clip .refs{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:8px}
+  .clip .copy-btn{margin:0;white-space:nowrap}
+  .tf-shell{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:24px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;align-items:start}
+  .tf-stage{position:relative;background:#373A36;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tf-stage img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .tf-stage .tf-count{position:absolute;top:12px;left:12px;background:rgba(27,27,31,.72);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;font-family:"IBM Plex Mono",monospace;font-size:.75rem}
+  .tf-info h3{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700}
+  .tf-info .tf-mech{font-family:"IBM Plex Mono",monospace;color:var(--rust-bright);font-size:.85rem;font-weight:600;margin:6px 0 12px}
+  .tf-info p{color:var(--cream-dim);margin:0 0 14px;max-width:640px}
+  .tf-info ul{margin:0 0 20px;padding-left:20px;color:var(--cream-dim)}
+  .tf-info li{margin:4px 0}
+  .tf-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .tf-controls button{background:transparent;color:var(--cream);border:1px solid var(--line2);border-radius:999px;padding:10px 18px;font-weight:700}
+  .tf-controls button.primary{background:var(--rust);border-color:var(--rust);color:#FFF4E6}
+  .tf-dots{display:flex;gap:7px;margin-left:6px}
+  .tf-dots button{width:38px;height:38px;padding:0;border-radius:50%;font-family:"IBM Plex Mono",monospace;font-size:.82rem}
+  .tf-dots button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .tf-strip{margin-top:20px;width:100%;padding:0;background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;color:inherit}
+  .tf-strip img{width:100%}
+  .tf-strip .meta{display:block;padding:14px 18px 16px;color:var(--cream-dim);font-size:.94rem}
+  .tf-strip .meta b{color:var(--cream)}
+  @media (max-width:900px){
+    .story-cols{grid-template-columns:1fr}
+    .cast,.world-rules{grid-template-columns:1fr 1fr}
+    .op-meta{grid-template-columns:1fr}
+    .tf-shell{grid-template-columns:1fr}
+    .tf-stage{max-width:440px;margin:0 auto;width:100%}
+  }
+  @media (max-width:600px){
+    .loc-grid,.cast,.world-rules{grid-template-columns:1fr}
+    .clip{grid-template-columns:1fr;gap:8px}
+    .clip .copy-btn{justify-self:start}
+    nav .wrap{overflow-x:visible;flex-wrap:wrap;justify-content:flex-start}
+    .tf-dots{margin-left:0}
+  }
+  /* prompt playbook */
+  .pb-formula{background:var(--rust);border:1px solid var(--rust);border-radius:var(--radius);padding:20px 22px;color:#FFF4E6;margin-bottom:20px}
+  .pb-formula h3{font-size:1.55rem;margin-bottom:6px}
+  .pb-formula p{margin:0 0 12px;color:#FFE3D6;max-width:860px}
+  .pb-formula .formula{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600}
+  .pb-formula .formula span{border:1px solid rgba(255,244,230,.55);border-radius:999px;padding:5px 11px}
+  .pb-formula .formula i{font-style:normal;opacity:.75}
+  .pb-identity{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:26px}
+  .pb-identity h3{font-size:1.3rem;margin-bottom:8px}
+  .pb-identity blockquote{margin:0 0 14px;color:var(--cream-dim);border-left:3px solid var(--rust);padding-left:16px}
+  .pb-identity .copy-btn{margin-bottom:0}
+  .pb-steps{display:grid;gap:20px}
+  .pb-step{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;align-items:start}
+  .pb-shot{padding:0;background:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;color:inherit;width:100%}
+  .pb-shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .pb-shot .pb-cap{display:block;padding:12px 15px 14px;color:var(--cream-dim);font-size:.9rem}
+  .pb-shot .pb-cap b{color:var(--cream);display:block;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.12rem;letter-spacing:.02em}
+  .pb-step .pb-kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--rust-bright);letter-spacing:.05em}
+  .pb-step h3{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:700;margin:3px 0 8px}
+  .pb-step p{color:var(--cream-dim);margin:0 0 12px}
+  .pb-step p b{color:var(--cream)}
+  .pb-io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+  .pb-io div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:.92rem;color:var(--cream-dim)}
+  .pb-io b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.05em;color:var(--rust-bright);margin-bottom:3px}
+  .prompt-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+  .prompt-box .pb-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;color:var(--rust-bright);display:block;margin-bottom:8px}
+  .prompt-box pre{margin:0 0 14px;white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.55;color:var(--cream-dim)}
+  .prompt-box .copy-btn{margin-bottom:0}
+  details.pb-example{background:transparent;border:1px solid var(--line);border-radius:12px;padding:2px 18px;margin:0 0 14px}
+  details.pb-example summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:2.75rem;display:flex;align-items:center}
+  details.pb-example blockquote{margin:0 0 14px;color:var(--cream-dim);font-size:.95rem;border-left:3px solid var(--rust);padding-left:16px}
+  details.pb-example .copy-btn{margin-bottom:16px}
+  ul.pb-check{list-style:none;margin:0;padding:0}
+  ul.pb-check li{padding:5px 0 5px 30px;position:relative;color:var(--cream-dim);font-size:.95rem}
+  ul.pb-check li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+  ul.pb-check li.warn::before{content:"!";color:var(--warn)}
+  .pb-fixes{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .pb-fixes h3{font-size:1.5rem;margin-bottom:4px}
+  .pb-fixes>p{color:var(--muted);margin:0 0 8px;max-width:800px}
+  .fix-row{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+  .fix-row b{color:var(--cream)}
+  .fix-row span{color:var(--cream-dim);font-size:.95rem}
+  .fix-row .say{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--pink)}
+  @media (max-width:900px){
+    .pb-step{grid-template-columns:1fr}
+    .pb-shot{max-width:560px}
+  }
+  @media (max-width:600px){
+    .pb-io{grid-template-columns:1fr}
+    .fix-row{grid-template-columns:1fr;gap:3px}
+    .pb-step{padding:18px}
+  }
+  /* shot-length plan */
+  .shotplan{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .shotplan h3{font-size:1.7rem;font-weight:700}
+  .shotplan>p{color:var(--cream-dim);max-width:840px;margin:8px 0 18px}
+  .shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .shot-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .shot-card .len{font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;font-weight:700;line-height:1;color:var(--rust-bright)}
+  .shot-card h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.3rem;margin:6px 0 6px}
+  .shot-card p{color:var(--cream-dim);font-size:.94rem;margin:0}
+  .shot-card .spec{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);display:block;margin-top:10px}
+  .shot-decision{margin-top:18px}
+  .shot-decision .fix-row:first-of-type{border-top:none}
+  @media (max-width:900px){.shot-grid{grid-template-columns:1fr}}
+  /* storyboard v8 + film versions */
+  .sb-main{width:100%;padding:0;background:var(--ink);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;text-align:left;color:inherit}
+  .sb-main img{width:100%}
+  .sb-main .meta{display:block;padding:16px 20px 18px;color:var(--cream-dim)}
+  .sb-main .meta b{color:var(--cream);font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.35rem;letter-spacing:.02em;display:block}
+  .sb-main .file{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);display:block;margin-top:6px;word-break:break-all}
+  .sb-panels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .sb-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .sb-panel .t{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--rust-bright);font-weight:600}
+  .sb-panel b{display:block;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.18rem;letter-spacing:.02em;margin:2px 0 3px}
+  .sb-panel span{font-size:.9rem;color:var(--cream-dim)}
+  .sb-panel.fix{border-color:var(--warn)}
+  .sb-calls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+  .sb-calls .card p{margin:0;color:var(--cream-dim)}
+  .sb-calls .card p b{color:var(--cream)}
+  .sb-history{margin-top:22px}
+  .sb-history h3{font-size:1.3rem}
+  .sb-history p{color:var(--muted);margin:6px 0 14px;max-width:760px}
+  .sb-history .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .sb-history figure{margin:0}
+  .sb-history img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;filter:grayscale(.8) brightness(.68);border:1px solid var(--line)}
+  .sb-history figcaption{font-size:.85rem;color:var(--muted);margin-top:7px}
+  .sb-history figcaption b{color:var(--cream-dim);display:block;font-size:.95rem}
+  .film{margin-top:26px}
+  .film-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:12px}
+  .film-head .fid{font-family:"IBM Plex Mono",monospace;color:var(--rust-bright);font-weight:600}
+  .film-head h3{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:700}
+  .film-sub{color:var(--cream-dim);max-width:840px;margin:0 0 16px}
+  .film-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+  .film .file{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);word-break:break-all}
+  .contact-strip{margin-top:18px;width:100%;padding:0;background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;color:inherit}
+  .contact-strip img{width:100%}
+  .contact-strip .meta{display:block;padding:12px 18px 14px;color:var(--cream-dim);font-size:.92rem}
+  .contact-strip .meta b{color:var(--cream)}
+  .inflight{margin-top:30px;border:1px dashed var(--warn);border-radius:var(--radius);padding:22px;background:var(--bg2)}
+  .inflight h3{font-size:1.7rem;font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .inflight p{color:var(--cream-dim);max-width:860px;margin:8px 0 0}
+  .inflight p b{color:var(--cream)}
+  .home-note{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .home-note h3{font-size:1.35rem;margin-bottom:6px}
+  .home-note p{margin:0;color:var(--cream-dim);max-width:880px}
+  .home-note .file{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);word-break:break-all}
+  @media (max-width:900px){.sb-panels{grid-template-columns:1fr 1fr}.sb-calls,.film-meta{grid-template-columns:1fr}.sb-history .row{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.sb-panels{grid-template-columns:1fr}.sb-history .row{grid-template-columns:1fr}}
+  /* title / naming system */
+  .hero .pron{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.88rem;letter-spacing:.04em;color:#EFE6D2;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .hero .pron b{color:var(--pink)}
+  .naming{border-bottom:1px solid var(--line);background:var(--bg2)}
+  .naming .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .name-cell{padding:18px 16px 16px;border-left:1px solid var(--line)}
+  .name-cell:first-child{border-left:none;padding-left:0}
+  .name-cell .k{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--rust-bright);display:block}
+  .name-cell b.jp{display:block;font-size:1.28rem;font-weight:900;line-height:1.25;margin:5px 0 2px}
+  .name-cell span{font-size:.88rem;color:var(--muted);display:block}
+  .name-cell.shout b.jp{color:var(--pink)}
+  @media (max-width:900px){.naming .wrap{grid-template-columns:1fr 1fr}.name-cell{padding-left:0;border-left:none}}
+  @media (max-width:600px){.naming .wrap{grid-template-columns:1fr}.hero h1 .jp-title{font-size:2.35rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* ============ POSTER REDESIGN — 90s anime production bible ============ */
+  :root{
+    --bg:#373A36; --bg2:#2B2E2A; --panel:#31342F; --panel2:#3A3E38;
+    --line:rgba(242,232,213,.26); --line2:rgba(242,232,213,.52);
+    --cream:#F2E8D5; --cream-dim:#D8CFBA; --muted:#ACA68F;
+    --rust:#C8432B; --rust-bright:#E85A38; --pink:#F2A9A0; --ink:#191B19;
+    --amber:#E8B34A; --ok:#9BC49A; --warn:#E8B34A; --radius:3px;
+  }
+  ::selection{background:var(--rust);color:#FFF4E6}
+  body{
+    background-color:var(--bg);
+    background-image:radial-gradient(rgba(242,232,213,.045) 1px,transparent 1.5px);
+    background-size:22px 22px;
+  }
+  body::before{ /* print grain */
+    content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1240px;padding:0 24px}
+  h1,h2,.film-head h3,.logline{font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400}
+  h3{font-family:"Barlow Condensed",sans-serif}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  section{padding:76px 0 14px;scroll-margin-top:72px}
+
+  /* nav — black billing bar, red rule */
+  nav{background:rgba(25,27,25,.96);border-bottom:3px solid var(--rust)}
+  nav .wrap{gap:2px;padding-top:0;padding-bottom:0;min-height:56px}
+  nav .brand{font-family:"Anton",sans-serif;font-size:1.28rem;letter-spacing:.03em;margin-right:18px}
+  nav a{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:1rem;font-weight:600;padding:8px 11px;border-radius:2px}
+  nav a:hover,nav a:focus-visible{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  nav .date{color:var(--amber)}
+
+  /* hero — full-bleed poster */
+  .hero{position:relative;border-bottom:none;overflow:hidden;background:var(--bg);min-height:min(94svh,980px);display:flex}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center}
+  .hero .shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(55,58,54,.88) 0%,rgba(55,58,54,.55) 30%,rgba(55,58,54,0) 58%),
+    linear-gradient(0deg,var(--bg) 0%,rgba(55,58,54,0) 22%)}
+  .hero::after{ /* halftone fade on the title side */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(242,232,213,.16) 1.2px,transparent 1.8px);background-size:14px 14px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 42%);mask-image:linear-gradient(90deg,#000 0%,transparent 42%);
+  }
+  .hero-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:52px;padding-bottom:64px}
+  .hero .status-line{align-self:flex-start;border-radius:2px;background:rgba(25,27,25,.78);border:1px solid var(--line2);padding:7px 12px;margin-bottom:26px}
+  .hero-kicker{margin:0 0 10px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+  .hero-kicker::before{content:"";display:inline-block;width:44px;height:4px;background:var(--rust-bright);margin-right:14px;vertical-align:middle}
+  .hero h1{font-size:clamp(5rem,11.5vw,11rem);line-height:.86;letter-spacing:.005em;text-shadow:none}
+  .hero h1 span{display:block}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:3px var(--cream)}
+  .hero h1 .chu-line{color:var(--rust-bright);text-shadow:7px 7px 0 var(--ink)}
+  .hero .pron{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+  .hero .pron b{font-size:1.55rem;font-weight:700;color:var(--cream)}
+  .hero .pron span{font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.14em;color:var(--pink)}
+  .hero p.lede{max-width:470px;margin:16px 0 0;padding-left:16px;border-left:4px solid var(--rust);font-size:1.05rem;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .hero .cta{margin-top:28px}
+  .btn{border-radius:2px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:1.08rem;padding:12px 22px;transform:skewX(-8deg);background:rgba(25,27,25,.72);transition:transform .15s,background .15s,color .15s}
+  .btn:hover{transform:skewX(-8deg) translate(-2px,-2px);filter:none;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .btn.primary{background:var(--rust);box-shadow:6px 6px 0 var(--ink)}
+  .btn.primary:hover{background:var(--rust-bright);color:#FFF4E6;border-color:var(--rust-bright)}
+  .hero-meta{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px 26px;font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;letter-spacing:.16em;color:var(--cream-dim)}
+  .hero-meta span::before{content:"★ ";color:var(--amber)}
+  .hero-side{position:absolute;z-index:2;right:16px;bottom:110px;writing-mode:vertical-rl;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.42em;color:rgba(242,232,213,.75)}
+
+  /* diagonal ticker */
+  .ticker-wrap{overflow:hidden;padding:16px 0 10px;margin-top:-34px;position:relative;z-index:3}
+  .ticker{background:var(--rust);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-1.3deg) scale(1.03);overflow:hidden}
+  .ticker-track{display:flex;width:max-content;animation:ticker 36s linear infinite}
+  .ticker-track span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.25rem;letter-spacing:.04em;color:#FFF4E6;padding:9px 0;white-space:nowrap}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+
+  /* stats + naming — poster billing blocks */
+  .stats{background:var(--ink);border-bottom:1px solid var(--line)}
+  .stat{padding:22px 18px 20px}
+  .stat b{font-family:"Anton",sans-serif;font-weight:400;font-size:1.85rem;text-transform:uppercase;letter-spacing:.02em}
+  .stat span{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .naming{background:var(--bg2);border-bottom:3px solid var(--cream)}
+  .name-cell{padding:22px 18px 20px}
+  .name-cell .k{color:var(--amber)}
+  .name-cell b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:1.72rem;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;margin:7px 0 6px}
+  .name-cell.shout b{color:var(--rust-bright)}
+  .name-cell span{font-size:.92rem}
+
+  /* section heads — oversized outlined numbers */
+  .sec-head{align-items:center;gap:20px;border-top:3px solid var(--cream);padding-top:22px;margin-bottom:14px}
+  .sec-head .no{font-family:"Anton",sans-serif;font-size:clamp(3.4rem,6.5vw,5.6rem);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--rust-bright)}
+  .sec-head h2{font-size:clamp(2.5rem,5.2vw,4.3rem);line-height:.94;letter-spacing:.01em}
+  .sec-sub{font-size:1.05rem;max-width:820px;margin-bottom:30px}
+  .badge{border-radius:2px}
+  .logline{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.04;letter-spacing:.01em}
+
+  /* cards & frames — flat print, offset-red hover */
+  .card,.sheet,.loc,.beat,.sb-panel,.rule,.step,.clip,.pb-step,.shot-card,.timeline,.refstack,.mapping,.shotplan,.pb-identity,.pb-fixes,.home-note{border-radius:3px}
+  .card{background:var(--panel)}
+  button.sheet,button.loc,button.beat,.sb-main,.op-visual,.tf-strip,.contact-strip,.pb-shot{transition:transform .16s,box-shadow .16s,border-color .16s}
+  button.sheet:hover,button.loc:hover,button.beat:hover,.sb-main:hover,.op-visual:hover,.tf-strip:hover,.contact-strip:hover,.pb-shot:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--rust);border-color:var(--line2)}
+  .sheet .zoom{border-radius:2px}
+  .filters button{border-radius:2px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:1.02rem;transform:skewX(-8deg)}
+  .filters button:hover{border-color:var(--cream);color:var(--cream)}
+  .copy-btn{border-radius:2px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:1.02rem;transform:skewX(-8deg);transition:transform .15s,background .15s}
+  .copy-btn:hover{background:var(--rust-bright);color:#FFF4E6;transform:skewX(-8deg) translate(-2px,-2px)}
+  .sheet-grid{gap:22px}
+  @media (min-width:901px){
+    .sheet-grid .sheet:first-child{grid-column:span 2}
+    .sheet-grid .sheet:first-child .thumb img{aspect-ratio:21/8.5}
+    .cast .card:nth-child(even),.world-rules .card:nth-child(even){margin-top:26px}
+  }
+  .loc .use,.cast .card .who,.clip .cid,.sb-panel .t{color:var(--amber)}
+  .timeline .yr{color:var(--rust-bright)}
+  .op-visual{border:2px solid var(--line2)}
+  .op-visual .op-title b{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:.01em;text-shadow:5px 5px 0 rgba(25,27,25,.85)}
+  .op-visual .op-title span{color:var(--amber);font-weight:600}
+  .clip{background:var(--panel)}
+  .clip .cid{font-family:"Anton",sans-serif;font-weight:400;font-size:1.7rem}
+  .clip .cid span{font-family:"IBM Plex Mono",monospace;font-size:.78rem}
+  .pb-formula,.rule.hero-rule{border-radius:3px;background-image:radial-gradient(rgba(255,244,230,.14) 1.2px,transparent 1.8px);background-size:14px 14px}
+  .step .num{font-family:"Anton",sans-serif;font-weight:400;font-size:3.4rem;color:transparent;-webkit-text-stroke:2px var(--rust-bright)}
+  .shot-card .len{font-family:"Anton",sans-serif;font-weight:400}
+
+  /* storyboard + films — cinema framing */
+  .sb-main{border:2px solid var(--cream);box-shadow:10px 10px 0 rgba(25,27,25,.55)}
+  .sb-main:hover{box-shadow:13px 13px 0 var(--rust)}
+  .sb-panel.fix{border:2px solid var(--warn)}
+  .film{margin-top:44px}
+  .film-head{gap:16px;border-top:2px solid var(--line2);padding-top:20px}
+  .film-head .fid{background:var(--rust);color:#FFF4E6;font-family:"Anton",sans-serif;font-weight:400;font-size:1.15rem;letter-spacing:.04em;padding:4px 12px;transform:skewX(-8deg)}
+  .film-head h3{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:.95}
+  .video-shell{border:2px solid var(--cream);border-radius:3px;box-shadow:10px 10px 0 rgba(25,27,25,.55)}
+  .tf-shell{border-radius:3px;background:var(--bg2)}
+  .tf-info h3{font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.01em}
+  .tf-controls button{border-radius:2px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;transform:skewX(-8deg)}
+  .tf-controls button:hover{border-color:var(--cream);background:rgba(242,232,213,.1)}
+  .tf-dots button{border-radius:2px;transform:none}
+  .inflight{border-radius:3px;border:2px dashed var(--warn)}
+  details.prompt,details.pb-example{border-radius:3px}
+  .prompt-box,.pb-io div,.fixseq div{border-radius:3px;background:var(--ink)}
+  .swatch{border-radius:3px;transition:transform .15s}
+  .swatch:hover{transform:translateY(-3px)}
+
+  footer{margin-top:84px;background:var(--ink);border-top:4px solid var(--rust)}
+  footer .foot-title{font-family:"Anton",sans-serif;font-weight:400;font-size:1.35rem;letter-spacing:.03em;color:var(--cream)}
+  .lightbox{background:#141614}
+  .lb-bar button{border-radius:2px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em}
+  .lb-bar button:hover{background:var(--cream);color:var(--ink)}
+
+  @media (max-width:900px){
+    .hero-side{display:none}
+    .hero>img{object-position:72% center}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px}
+    section{padding:56px 0 10px}
+    nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    nav .wrap::-webkit-scrollbar{display:none}
+    nav .brand{display:block;font-size:1.05rem;margin-right:8px}
+    .hero{min-height:88svh}
+    .hero>img{object-position:76% center}
+    .hero .shade{background:linear-gradient(180deg,rgba(55,58,54,.82) 0%,rgba(55,58,54,.25) 42%,rgba(55,58,54,.1) 62%,var(--bg) 100%),linear-gradient(90deg,rgba(55,58,54,.75) 0%,rgba(55,58,54,0) 62%)}
+    .hero-content{justify-content:flex-start;padding-top:34px;padding-bottom:40px}
+    .hero .status-line{font-size:.68rem;margin-bottom:20px}
+    .hero-kicker{font-size:.72rem;letter-spacing:.16em}
+    .hero h1{font-size:clamp(4.3rem,21vw,6rem)}
+    .hero h1 .outline{-webkit-text-stroke:2px var(--cream)}
+    .hero h1 .chu-line{text-shadow:5px 5px 0 var(--ink)}
+    .hero .pron{margin-top:16px}
+    .hero .pron b{font-size:1.3rem}
+    .hero p.lede{max-width:300px;font-size:.98rem;margin-top:12px}
+    .hero .cta{margin-top:auto;padding-top:26px}
+    .btn{font-size:1rem;padding:11px 17px}
+    .hero-meta{margin-top:22px;gap:8px 18px}
+    .ticker-track span{font-size:1.05rem}
+    .sec-head{gap:14px}
+    .sec-head .no{font-size:3rem}
+    .name-cell b{font-size:1.45rem}
+    .video-shell,.sb-main{box-shadow:6px 6px 0 rgba(25,27,25,.55)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation:none}
+    button.sheet,button.loc,button.beat,.sb-main,.op-visual,.btn,.copy-btn{transition:none}
+  }
+
+
+  /* fixes: title colour, nav fit, mobile poster stack, no sideways scroll */
+  .hero h1 span{color:var(--cream)}
+  .hero h1 .outline{color:transparent}
+  .hero h1 .chu-line{color:var(--rust-bright)}
+  .hero .shade{background:linear-gradient(90deg,rgba(55,58,54,.92) 0%,rgba(55,58,54,.68) 34%,rgba(55,58,54,0) 62%),linear-gradient(0deg,var(--bg) 0%,rgba(55,58,54,0) 22%)}
+  .hero .pron b,.hero .pron span{text-shadow:0 2px 10px rgba(0,0,0,.75)}
+  .hero p.lede{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  nav a{padding:8px 9px;font-size:.97rem}
+  nav .brand{margin-right:12px}
+  @media (max-width:1500px){nav .date{display:none}}
+  .stats .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .naming .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stat,.name-cell{min-width:0}
+  .stat b{overflow-wrap:break-word}
+  @media (max-width:900px){
+    .stats .wrap,.naming .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:600px){
+    section{scroll-margin-top:132px}
+    nav .wrap{flex-wrap:wrap;overflow:visible;padding-top:8px;padding-bottom:8px;row-gap:2px}
+    nav .brand{flex:1 1 100%;margin:0 0 2px}
+    nav a{padding:6px 8px;font-size:.94rem}
+    nav a[href="#world"],nav a[href="#sheets"],nav a[href="#next"]{display:none}
+    /* poster stack: type on solid ground, key art below — title never covers Chu */
+    .hero{flex-direction:column;min-height:0}
+    .hero>img{position:relative;order:2;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:80% center;margin-top:6px}
+    .hero .shade{display:none}
+    .hero::after{-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 55%);mask-image:linear-gradient(180deg,#000 0%,transparent 55%)}
+    .hero-content{order:1;justify-content:flex-start;padding-top:28px;padding-bottom:10px}
+    .hero h1{font-size:clamp(4.6rem,22vw,6.2rem)}
+    .hero p.lede{max-width:100%}
+    .hero .cta{margin-top:22px;padding-top:0}
+    .hero-meta{display:none}
+    .stat b{font-size:1.45rem}
+    .stat{padding:18px 12px 16px}
+    .name-cell{padding:18px 12px 16px}
+  }
+
+
+  @media (max-width:600px){
+    section{scroll-margin-top:104px}
+    nav .brand{flex:none;font-size:1rem;margin:0 6px 0 0}
+    nav a{padding:5px 6px;font-size:.88rem;letter-spacing:.04em}
+    nav a[href="#make"]{display:none}
+    .sec-head h2{font-size:2.15rem;min-width:0;overflow-wrap:break-word}
+    .sec-head .no{font-size:2.6rem}
+    h2,h3{overflow-wrap:break-word}
+  }
+
+  .hero-side{right:30px;letter-spacing:.34em}
+</style>
+</head>
+<body>
+
+<nav aria-label="Production hub sections">
+  <div class="wrap">
+    <span class="brand">KIKO USAGI <em>CHU!</em></span>
+    <a href="#story">Story</a>
+    <a href="#world">World</a>
+    <a href="#opening">Opening</a>
+    <a href="#storyboard">Storyboard v8</a>
+    <a href="#transform">Transform</a>
+    <a href="#sheets">Sheets</a>
+    <a href="#video">Films</a>
+    <a href="#rules">Rules</a>
+    <a href="#make">Playbook</a>
+    <a href="#next">Next</a>
+    <span class="date">PRODUCTION PACK v1.0 · 18 DEC 2026</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <img src="space-assets/5d6aed12ab.jpg" srcset="space-assets/9e9587f25b.jpg 1280w, space-assets/5d6aed12ab.jpg 2048w" sizes="100vw" alt="Key art poster: Chu Bunny in a forwards rust-red cap and round glasses riding the angular red wedge bike with huge cream disc wheels, speed lines streaming past on a flat #373A36 ground" fetchpriority="high" />
+  <div class="shade"></div>
+  <div class="wrap hero-content">
+    <span class="status-line"><span class="dot"></span> STORYBOARD V8 LATEST &middot; REDRAWN FROM SCRATCH &middot; ISOMETRIC MECHANICAL TRANSFORM &middot; 3 FILM VERSIONS IN HAND</span>
+    <p class="hero-kicker">Neo Tokyo 1999 &mdash; 90s anime mecha production hub</p>
+    <h1><span>KIKO</span><span class="outline">USAGI</span><span class="chu-line">CHU!</span></h1>
+    <p class="pron"><b>&ldquo;Armored Rabbit Chu!&rdquo;</b><span>kee-koh oo-sah-gee choo</span></p>
+    <p class="lede">The whole bike becomes the suit. Back story, environment, the 90-second opening plan, storyboard v8&rsquo;s long dramatic 30s take, every film version so far, the transformation sequence and the locked reference sheets.</p>
+    <div class="cta">
+      <a class="btn primary" href="#storyboard">Storyboard v8 &mdash; latest</a>
+      <a class="btn" href="#video">&#9654; Watch the films</a>
+      <a class="btn" href="#transform">Play the transformation</a>
+    </div>
+    <div class="hero-meta"><span>TYPE-01 &ldquo;MOCHIZUKI&rdquo;</span><span>1280&times;720 &middot; 24FPS</span><span>FLAT CEL &middot; CLEAN INK</span><span>CAP FORWARDS, ALWAYS</span></div>
+  </div>
+  <span class="hero-side" aria-hidden="true">THE BIKE BECOMES THE SUIT</span>
+</header>
+
+<div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track"><span>Henkei Gattai! Kiko Usagi! &#9733; Bakuso Keitai &mdash; Rampage Form &#9733; Buso Keitai &mdash; Armored Form &#9733; No fin &#9733; Nothing floats &#9733; Same mass out &#9733;&nbsp;</span><span>Henkei Gattai! Kiko Usagi! &#9733; Bakuso Keitai &mdash; Rampage Form &#9733; Buso Keitai &mdash; Armored Form &#9733; No fin &#9733; Nothing floats &#9733; Same mass out &#9733;&nbsp;</span></div></div></div>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>Storyboard v8</b><span>12 panels redrawn from scratch, one long dramatic 30s take — wheels split in place, legs deploy together</span></div>
+  <div class="stat"><b>3 films delivered</b><span>10s bike test · 10s transformation · 30s continuous opening</span></div>
+  <div class="stat"><b>1280×720 · 24fps</b><span>every delivered film verified from the file, exact durations</span></div>
+  <div class="stat"><b>Cap forwards</b><span>always. No exceptions, no fin, no floating parts</span></div>
+</div></div>
+
+<div class="naming" aria-label="Naming system"><div class="wrap">
+  <div class="name-cell"><span class="k">The suit</span><b>Type-01 &ldquo;Mochizuki&rdquo;</b><span>Kiko Usagi &mdash; Mochizuki means full moon, for the moon-rabbit</span></div>
+  <div class="name-cell"><span class="k">Bike mode</span><b>Bakuso Keitai</b><span>&ldquo;Rampage Form&rdquo; &mdash; biker slang for reckless high-speed riding</span></div>
+  <div class="name-cell"><span class="k">Suit mode</span><b>Buso Keitai</b><span>&ldquo;Armored Form&rdquo; &mdash; the whole bike, stood up</span></div>
+  <div class="name-cell shout"><span class="k">Activation shout &mdash; mid-air off the ramp</span><b>&ldquo;Henkei Gattai! Kiko Usagi!&rdquo;</b><span>&ldquo;Transform and combine!&rdquo;</span></div>
+</div></div>
+
+<main class="wrap">
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="sec-head"><span class="no">01</span><h2>Back story</h2><span class="badge warn">Working v1 — up for revision</span></div>
+    <p class="logline">Neo Tokyo, 1999. The city is automating its streets — and one small bunny mechanic is keeping the last hand-built machine alive. <span>When the road runs out, the bike stands up.</span></p>
+    <div class="story-cols">
+      <div class="story-body">
+        <p><b>Chu</b> is an apprentice mechanic at a backstreet garage in the canal districts — the kind of place that still fixes things with spanners instead of software updates. Small, round, ears too long for every doorway, Chu was never going to be the pilot anyone designed a machine around. So the machine got designed around Chu instead.</p>
+        <p><b>Type-01 Kiko Usagi “Mochizuki”</b> — Unit 01 for short — began as a rescue frame: a wedge bike built to thread flooded underpasses and collapsed expressway ramps where trucks can't go, then <b>stand up into a suit</b> to lift, brace and carry. Every panel does two jobs — disc wheels become shoulder shields, the nose becomes the chest — because a rescue machine carries nothing it doesn't need. Nothing appears, nothing disappears. Same mass in, same mass out. That's not just engineering; it's the garage's whole philosophy: <b>you work with what you've got, and you don't throw any of it away.</b></p>
+        <p>Now the <b>City Transit Bureau</b> is rolling out its driverless fleet and recalling every unregistered frame in the old districts. Unit 01 — hand-built, unregistered, and piloted by a bunny in a cap that's always worn forwards — is top of the list. Chu's answer is the only one Chu knows: keep riding, keep fixing, and when the fleet corners the little bike in a dead-end underpass… stand up.</p>
+        <p>The cap is the thesis. <b>Forwards, always.</b> Chu doesn't look back at the city that was, or down at being small. The suit doesn't make Chu bigger — Chu stays exactly Chu-sized, seated in the open chest, face visible, paws on the sticks. The machine is big so Chu doesn't have to change.</p>
+      </div>
+      <div class="timeline">
+        <h3>Timeline</h3>
+        <ol>
+          <li><span class="yr">1991</span><span>Rescue-frame prototype built for the flooded districts. Disc-wheel split design proves itself in the underpasses.</span></li>
+          <li><span class="yr">1995</span><span>Programme cancelled — driverless fleet gets the budget. Unit 01 is written off and quietly kept running at the garage.</span></li>
+          <li><span class="yr">1998</span><span>Chu, apprentice mechanic, rebuilds 01 around a cockpit that fits a bunny. Bunny emblem and 01 marking painted on by paw.</span></li>
+          <li><span class="yr">1999</span><span>The recall begins. The series opens the morning the Bureau comes for the garage.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="cast">
+      <div class="card"><span class="who">Pilot / mechanic</span><h3>Chu Bunny</h3><p>Cute, stubborn, brilliant with a spanner. Big head, plush torso, round glasses, pilot jacket over a black tee, rust-red cap forwards. Fixes first, panics never — grins instead.</p></div>
+      <div class="card"><span class="who">The machine</span><h3>Type-01 “Mochizuki”</h3><p style="margin-bottom:8px">Kiko Usagi — “full moon”, for the moon-rabbit.</p><p>Angular red wedge bike, huge enclosed disc wheels, long low feet-forward stance. Transforms into a suit built from its whole mass. No fin, no wasted part, no floating panel.</p></div>
+      <div class="card"><span class="who">Home base</span><h3>The garage</h3><p>Tool wall, parts shelves, one warm lamp, canal outside the door. Where every episode starts broken and ends fixed. The jacket patch is the garage's mark.</p></div>
+      <div class="card"><span class="who">The pressure</span><h3>Transit Bureau</h3><p>Clean, quiet, driverless. Not evil — just certain the old districts would be better automated. Their fleet bikes are everything 01 isn't: sealed, silent, identical.</p></div>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section id="world">
+    <div class="sec-head"><span class="no">02</span><h2>Environment — Neo Tokyo 1999</h2></div>
+    <p class="sec-sub">Four locations carry the whole show. Dusk and dawn bookend everything: the old city glows warm at street level while the automated city hums pale above it. Tap a location to view it full-size.</p>
+    <div class="loc-grid">
+      <button type="button" class="loc zoomable" data-title="The garage — home base">
+        <img src="space-assets/63cd03d827.jpg" alt="Garage interior at dusk: tool wall, parts shelves, warm work lamp, red wedge bike parked centre frame" loading="lazy">
+        <span class="meta"><span class="use">OP CLIP C01 · EVERY EPISODE</span><h3>The garage</h3><p>Warm lamp, tool wall, disc-wheel spares on the shelf, 01 parked centre frame. The safest place in the show — so the opening starts here, and the recall threatens here.</p></span>
+      </button>
+      <button type="button" class="loc zoomable" data-title="Canal streets — the old districts">
+        <img src="space-assets/825aee3cdd.jpg" alt="Narrow canal street at dusk, wet asphalt reflections, glowing abstract sign blocks, elevated expressway overhead" loading="lazy">
+        <span class="meta"><span class="use">OP CLIPS C02–C03 · CHASES</span><h3>Canal streets</h3><p>Wet asphalt, overhead wires, abstract sign glow (never readable text), expressway looming above. Chu's home turf — too narrow and too loved for the fleet.</p></span>
+      </button>
+      <button type="button" class="loc zoomable" data-title="The expressway — the automated city">
+        <img src="space-assets/457e1e6a3a.jpg" alt="Elevated expressway curve above rooftops at dawn, pale sky, distant skyline" loading="lazy">
+        <span class="meta"><span class="use">OP CLIPS C05, C08–C09 · FREEDOM</span><h3>The expressway</h3><p>Pale dawn, empty lanes, the whole city laid out. Where Chu rides to think, and where the opening ends — suit standing over the skyline as the title lands.</p></span>
+      </button>
+      <button type="button" class="loc zoomable" data-title="Flooded underpass — where the bike stands up">
+        <img src="space-assets/a8e8601f73.jpg" alt="Flooded underpass beneath the expressway, reflective water, concrete pillars, striped barrier" loading="lazy">
+        <span class="meta"><span class="use">OP CLIPS C06–C07 · TRANSFORMATION</span><h3>Flooded underpass</h3><p>Still water, concrete pillars, one shaft of light. The road literally runs out here — which is exactly what 01 was built for. The transformation happens in this light.</p></span>
+      </button>
+    </div>
+    <div class="world-rules">
+      <div class="card"><h3>Two cities, two lights</h3><p>Street level: warm rust, cream, lamp-glow. Above: pale dawn, teal-grey, clean lines. Chu belongs to the warm one and rides into the pale one.</p></div>
+      <div class="card"><h3>No readable signage</h3><p>Signs are glowing colour blocks, never letters. Keeps generations clean and the city timeless-1999 rather than any real street.</p></div>
+      <div class="card"><h3>Wet ground, restrained</h3><p>Reflections sell dusk and speed, but backgrounds stay quiet behind Chu — flat cel, clean ink, no glossy 3D, no airbrushed gradients.</p></div>
+      <div class="card"><h3>Ears are the skyline</h3><p>Chu's ears are the only soft verticals in a hard city. Frame them against sky, light shafts and expressway curves whenever possible.</p></div>
+    </div>
+  </section>
+
+  <!-- OPENING -->
+  <section id="opening">
+    <div class="sec-head"><span class="no">03</span><h2>Anime opening — 90 seconds, nine clips</h2></div>
+    <p class="sec-sub">The OP tells the whole back story wordlessly: garage, canal streets, the fleet, the underpass, the transformation, dawn title card. It's built as nine 10-second generations at the verified 1280×720 / 24fps spec — generate them in any order, cut to the song. Three films already exist (see Film versions), including a delivered 30s continuous test, and storyboard v8 now defines the long dramatic take that leads the next round (shot-length plan below the clips).</p>
+
+    <button type="button" class="op-visual zoomable" data-title="Opening title card — key art poster">
+      <img src="space-assets/5d6aed12ab.jpg" srcset="space-assets/9e9587f25b.jpg 1280w, space-assets/5d6aed12ab.jpg 2048w" sizes="(max-width: 1240px) 100vw, 1200px" alt="Opening title card key art: Chu Bunny riding the red wedge bike at speed on a flat #373A36 ground, title space on the left" loading="lazy">
+      <span class="op-title"><span>NEO TOKYO 1999</span><b>KIKO USAGI CHU!</b><span>TYPE-01 &ldquo;MOCHIZUKI&rdquo; &middot; OPENING KEY ART &middot; TAP TO VIEW FULL-SIZE</span></span>
+    </button>
+
+    <div class="op-meta">
+      <div class="card"><h3>Song brief</h3><p>90s city-pop meets synth-rock: bright female vocal, slap bass, gated drums, one synth-brass stab saved for the transformation lock at the end of clip C07, around 1:08. Verse = garage and streets, chorus = expressway, bridge drops out for the underpass, final chorus = suit and title.</p></div>
+      <div class="card"><h3>Generation spec</h3><p>Each clip: 10s, 16:9, four-image reference stack in order (cockpit scale lock, 360° v2, character, bike) plus the environment sheet for location. Add suit + isometric transformation staging sheet v5 for C07–C09. Verify every delivered file's real resolution and frame rate.</p></div>
+      <div class="card"><h3>Cut rules</h3><p>Hard cuts on drum hits, no dissolves except garage→street. Chu's face visible in every clip. Cap forwards in every frame. The transformation is one unbroken clip — no cutting away mid-mechanism.</p></div>
+    </div>
+
+    <div class="clips">
+      <article class="clip">
+        <div class="cid">C01<span>0:00–0:10</span></div>
+        <div><h3>Garage wake-up <span class="badge">To generate</span></h3>
+        <p>Dark garage, one lamp clicks on. Chu hops in with a spanner, pats 01's nose, cap already forwards. Dashboard wakes, emblem catches the light. First drum hit: garage door rolls up onto canal-street dusk.</p>
+        <p class="refs">REFS: STACK + ENV SHEET (GARAGE) · AUDIO: LAMP CLICK, DOOR RATTLE, SONG INTRO</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c01">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c01" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Interior of a small cluttered neighbourhood garage at dusk, warm hanging work lamp, tool wall, parts shelves. Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket over black t-shirt, face visible) hops in holding a spanner, pats the nose of the angular red wedge mecha bike (huge enclosed cream disc wheels, red side panels, bunny emblem and 01, long low feet-forward stance), climbs into the open cockpit, paws on control sticks. Dashboard lights wake. Final beat: garage door rolls up revealing a wet canal street at dusk. Camera: slow push-in, then tilt to door. No readable signage or text. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, Chu never tall or humanoid, no extra ears or limbs, no transformation.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C02<span>0:10–0:20</span></div>
+        <div><h3>Canal street run <span class="badge">To generate</span></h3>
+        <p>Low tracking shot down the wet canal street, reflections streaking, shopfront glow as abstract colour blocks. Chu weaves between crates and a parked scooter, ears streaming, grin widening.</p>
+        <p class="refs">REFS: STACK + ENV SHEET (CANAL) · AUDIO: ELECTRIC WHINE, WET TYRES</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c02">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c02" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long ears with pink inner ears streaming back, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket, face visible, grinning) rides the angular red wedge mecha bike (huge enclosed cream disc wheels, red side panels, bunny emblem and 01, paws on sticks, feet on plates) at the exact locked Chu-to-bike scale down a narrow wet canal street in Neo Tokyo at dusk. Low side tracking camera, reflections streaking on wet asphalt, glowing abstract sign blocks with no readable text, overhead wires, elevated expressway above. Chu weaves gently between crates. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, Chu never tall or humanoid, no extra ears or limbs, no transformation.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C03<span>0:20–0:30</span></div>
+        <div><h3>Roll-out — hero ride <span class="badge ok">Done — bike test</span></h3>
+        <p>The existing 10s test slots straight in: side tracking roll-out, front ¾ arc with the grin, drift stop to rear ¾. QC passed; only the final upright frame is up for a retake call.</p>
+        <p class="refs">REFS: STACK · STATUS: IN HAND, 1280×720 / 24FPS VERIFIED</p></div>
+        <a class="btn" href="#video">Watch it</a>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C04<span>0:30–0:40</span></div>
+        <div><h3>Cockpit close-up <span class="badge">To generate</span></h3>
+        <p>Tight on Chu: paws working the sticks, glasses catching passing neon, ears buffeting, determined grin. The character clip — identity and ear continuity under maximum scrutiny.</p>
+        <p class="refs">REFS: STACK (COCKPIT SHEET LEADS) · AUDIO: WIND, STICK CLICKS</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c04">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c04" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Cockpit close-up of Chu Bunny (cute cream bunny, big head, plush torso, short arms, long ears with pink inner ears buffeting in wind, rust-red baseball cap worn forwards and staying on, round black glasses catching neon reflections, cream pilot jacket over black t-shirt, face fully visible, determined grin) seated low in the open cockpit of the red wedge mecha bike, both paws gripping control sticks, simple dashboard dials, red cockpit rim. Background streaks past as abstract dusk colour, no readable signage or text. Camera locked to the bike with gentle vibration. Hard negatives: no fin, cap never backwards or lifting off, Chu never tall or humanoid, no extra ears, limbs or fingers, no transformation.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C05<span>0:40–0:50</span></div>
+        <div><h3>The fleet <span class="badge">To generate</span></h3>
+        <p>Expressway at dusk: a silent line of identical sealed driverless fleet bikes sweeps past in perfect formation. Chu, small and warm-lit below on the canal road, looks up. One fleet bike's sensor light turns toward camera. Bridge drops out.</p>
+        <p class="refs">REFS: STACK + ENV SHEET (EXPRESSWAY) · NOTE: FLEET DESIGN SHEET NEEDED FIRST</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c05">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c05" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Elevated expressway at dusk above canal streets. A silent line of identical sealed pale-grey driverless fleet bikes with smooth enclosed bodies and single sensor lights sweeps past in perfect formation, no riders. Below on the wet canal road, Chu Bunny (cute cream bunny, big head, long ears with pink inner ears, rust-red cap worn forwards, round black glasses, cream pilot jacket, face visible) on the angular red wedge mecha bike with huge enclosed cream disc wheels looks up at them, small in frame, warm street light on Chu against the pale fleet. Final beat: one fleet sensor light turns toward camera. No readable signage or text. Hard negatives: no fin on Chu's bike, no normal motorcycle parts, cap never backwards, Chu never tall or humanoid, no extra ears or limbs, no transformation.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C06<span>0:50–1:00</span></div>
+        <div><h3>Into the underpass <span class="badge">To generate</span></h3>
+        <p>Chu turns off the road, splashes through shallow water into the flooded underpass, headlight sweeping pillars. Bike slows, stops in the shaft of light. Beat of stillness. Chu looks at camera, nods once.</p>
+        <p class="refs">REFS: STACK + ENV SHEET (UNDERPASS) · AUDIO: WATER, DRIPS, SONG HOLDS ITS BREATH</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c06">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c06" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket, face visible) rides the angular red wedge mecha bike (huge enclosed cream disc wheels, red side panels, bunny emblem and 01, paws on sticks, feet on plates) slowly through shallow reflective water into a flooded concrete underpass beneath an expressway, headlight sweeping pillars, striped barrier half-submerged. The bike stops in a shaft of dusk light, water rippling around the disc wheels. Chu looks to camera and nods once. Camera: slow arc to front three-quarter. No readable signage or text. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, Chu never tall or humanoid, no extra ears or limbs, no transformation yet.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C07<span>1:00–1:10</span></div>
+        <div><h3>The transformation <span class="badge ok">Staging v5 isometric — mechanical</span></h3>
+        <p>One unbroken clip, isometric three-quarter tracking so the mechanism reads together, three beats only: <b>Unlock</b> (seams pop, both wheels split in place as both legs rotate down on hip pivots), <b>Unfold</b> (swing arms carry the shells, all four limbs unfold together), <b>Lock</b> (chest, gauntlets and shin guards clamp, Chu grins in the open cockpit: “Chu!”). Legs are present from the first beat — they never pop in late, and no wheel ever vanishes. This is the clip the whole OP exists for.</p>
+        <p class="refs">REFS: STACK + SUIT + STAGING SHEET V5 ISOMETRIC · AUDIO: FOLEY/SFX ONLY — SERVOS, HYDRAULICS, LOCK CLANG, NO MUSIC</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c07">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c07" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. One unbroken shot in a flooded underpass, shaft of dusk light, shallow reflective water. Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket, face always visible, same size throughout) seated in the open cockpit, paws on control sticks, as the angular red wedge mecha bike transforms mechanically around Chu with SIMULTANEOUS deployment in three beats, exactly as the isometric staging sheet v5 shows it: 1) UNLOCK — every seam pops at once, both leg rails rotate down on visible hip pivots with foot plates while both disc wheels stay in place and crack open into half-shells — the wheels never vanish — and the arms begin to unfold, legs present from the first frame; 2) UNFOLD — all four limbs swing out simultaneously, visible two-link swing arms carry the disc half-shells to the shoulders and thighs, upper side panels become gauntlets, lower side panels become shin guards, wedge nose hinges up as chest plate, every part supported by visible swing arms, hip pivots, hinges and struts, nothing floating, no hidden connections; 3) LOCK — chest, gauntlets and shin guards clamp shut with Chu seated visible in the open chest cockpit saying “Chu!”, huge shoulder shields with bunny emblem and 01. Final frame: massive red and cream suit standing in the water, Chu small and seated visible in the open chest cockpit, grinning. Same mass throughout: no part appears, disappears, duplicates or changes size. Camera: isometric three-quarter tracking for the whole transformation so the whole mechanism reads together, never orbiting behind, never cutting away. Audio: foley and sound effects only — servos, hydraulic clunks, water, lock clang — no music, no score; Chu may say “Chu!” only. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, Chu never tall or humanoid, no extra ears or limbs, no floating parts, no morphing, legs never appear late or pop in, no duplicated discs.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C08<span>1:10–1:20</span></div>
+        <div><h3>Suit strides out <span class="badge">To generate</span></h3>
+        <p>Low angle: the suit wades out of the underpass into dawn, water sheeting off the leg armour, Chu riding the chest cockpit like a captain. Expressway and skyline open up behind.</p>
+        <p class="refs">REFS: STACK + SUIT + ENV SHEET (EXPRESSWAY) · AUDIO: HEAVY FOOTFALLS IN WATER</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c08">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c08" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Low angle shot: a massive red and cream mecha suit built from a whole bike — huge disc shoulder shields with bunny emblem and 01, broad wedge chest plate, side-panel forearms, thick armoured legs — strides out of a flooded underpass into dawn light, water sheeting off its leg armour. Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket, face visible) sits small in the open chest cockpit, paws on control sticks, grinning. Expressway curve and Neo Tokyo skyline open up behind. Camera tracks backward, slight rise. No readable signage or text. Hard negatives: no fin, cap never backwards, Chu never tall or humanoid and never shrinks, no extra ears or limbs, no floating parts.</p>
+      </article>
+
+      <article class="clip">
+        <div class="cid">C09<span>1:20–1:30</span></div>
+        <div><h3>Title card <span class="badge">To generate</span></h3>
+        <p>The key visual, animated: Chu rides the expressway toward camera at dawn, suit standing over the skyline behind, ears and jacket streaming. Freeze on the grin as the title lands in the edit — text added in post, never generated.</p>
+        <p class="refs">REFS: STACK + SUIT + OP KEY VISUAL · TITLE ADDED IN EDIT</p></div>
+        <button type="button" class="copy-btn" data-copy="prompt-c09">Copy prompt</button>
+        <p class="clip-prompt" id="prompt-c09" hidden>90s cel anime, clean ink, flat colour, not glossy 3D, not photoreal. Dawn expressway above Neo Tokyo. Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long ears with pink inner ears streaming back, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket over black t-shirt, face visible, big grin) rides the angular red wedge mecha bike (huge enclosed cream disc wheels, red side panels, bunny emblem and 01, paws on sticks, feet on plates) toward camera at the locked Chu-to-bike scale. Behind, standing over the skyline in dawn haze, the same machine in mecha suit mode with huge disc shoulder shields and Chu seated in its open chest cockpit. Camera pulls back and rises, ending on a held hero composition with clear sky space above for a title added later. No text, no letters, no logo, no readable signage. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, Chu never tall or humanoid, no extra ears or limbs.</p>
+      </article>
+    </div>
+
+    <div class="shotplan" id="shot-lengths">
+      <span class="badge ok">30s continuous test delivered</span>
+      <h3>Shot-length plan — how long can a shot be?</h3>
+      <p>Honest answer now: <b>10 seconds is proven, and 30 seconds is proven too.</b> The bike test delivered exactly 10.000s at 1280×720 / 24fps, and the opening test then held one continuous 30.000s take — harbour roll-out, drift stop, transformation, suit hero steps — at the same verified spec. That's what storyboard v8 spends: one long dramatic 30s take with no cuts to hide behind.</p>
+      <div class="shot-grid">
+        <div class="shot-card">
+          <span class="len">10s</span>
+          <h4>Proven — plan A</h4>
+          <p>Nine 10s clips (C01–C09 above), hard cuts on drum hits. One clip already exists and passed QC. Each generation only has to hold identity for one beat, so a failed clip is cheap to retake.</p>
+          <span class="spec">VERIFIED FROM FILE: 1280×720 · 24FPS · 10.000S · 240 FRAMES</span>
+        </div>
+        <div class="shot-card">
+          <span class="len">30s</span>
+          <h4>Proven — continuous test</h4>
+          <p>One continuous 30s opening take delivered and frame-QC'd: cap forwards, scale lock and cute proportions held across the whole shot. Known defect carried over: skinny leg-rail beat mid-transform.</p>
+          <span class="spec">VERIFIED FROM FILE: 1280×720 · 24FPS · 30.000S · 720 FRAMES</span>
+        </div>
+        <div class="shot-card">
+          <span class="len">3 × 30s</span>
+          <h4>The act structure</h4>
+          <p>The 90s opening becomes three acts: garage → canal streets → expressway (0–30s), fleet → underpass → transformation (30–60s), suit strides out → dawn title (60–90s). Fewer cuts, longer camera moves, transformation unbroken inside act two.</p>
+          <span class="spec">SAME BEATS, SAME PROMPTS — JOINED INTO THREE TAKES</span>
+        </div>
+      </div>
+      <div class="shot-decision">
+        <div class="fix-row"><b>What the 30s test proved</b><span>Delivered duration, resolution and frame rate measured from the file (30.000s, 1280×720, 24fps); cap forwards, ear count and Chu-to-disc scale held in frames sampled across the whole take; no fin or normal-motorcycle parts; one readable continuous move with no scene resets.</span></div>
+        <div class="fix-row"><b>What it didn't fix</b><span>The skinny leg-rail beat mid-transform (~17–20s, before the leg armour volume arrives) — same defect as the 10s transformation clip. Isometric staging sheet v5 is the fix: legs rotate down on hip pivots in the same beat the wheels split in place at Unlock, so there is no late leg beat left to go skinny — and no wheel ever vanishes.</span></div>
+        <div class="fix-row"><b>Next 30s</b><span>Storyboard v8's long dramatic take, briefed with isometric staging sheet v5: orbit before the ramp, transform three-quarter so the mechanism reads together, everything deploys at once, wheels split in place. The v3-briefed take has been QC'd — morphing back, duplicated discs, legs popping in at ~22s — and those defects are exactly what v8 re-stages cleanly.</span></div>
+        <div class="fix-row"><b>Either way</b><span>The transformation stays one unbroken shot and is never stretched to fill time: if 30s works, it sits inside act two with the underpass approach before it and the lock-off held after it.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORYBOARD V8 -->
+  <section id="storyboard">
+    <div class="sec-head"><span class="no">04</span><h2>Storyboard v8 — the long dramatic take</h2><span class="badge lock">Latest</span><span class="badge">Supersedes v1–v7</span><span class="badge ok">Redrawn from scratch</span></div>
+    <p class="sec-sub">The current board, re-staged after frame-QC of the v3-briefed take: <b>one continuous 30-second take</b> over the Neo Tokyo harbour at dusk, 90s Akira-era backgrounds — three-quarter behind follow, drone orbit, Dutch-angle side tracking, ramp launch, slow-motion airborne transformation, 3-point landing, rise, thumbs up. Two rules changed: <b>the transformation is mechanical and simultaneous</b> — wheels split in place, legs deploy in the same beat, swing arms visibly carry every shell, nothing floats or vanishes — and <b>panels 7–9 hold a three-quarter camera</b> so the whole mechanism reads together, briefed from isometric staging sheet v5; the drone orbit happens before the ramp, never during the mechanism. Twelve panels, 3 rows × 4. <b>v8 was redrawn from scratch</b> with everything locked in — same instructions, proper quality — after the v7 composite was rejected and QC found v6 rough in the details (eggshell wheels in panel 7, ghost double-text under captions). Every panel is a full dusk-sky scene again, transform included. Tap the board to view it full-size and zoom into the panel notes.</p>
+
+    <button type="button" class="sb-main zoomable" data-title="Opening storyboard v8 — long dramatic take, 12 panels redrawn from scratch, mechanical transform">
+      <img src="space-assets/e766be1fca.jpg" alt="Opening storyboard v8, redrawn from scratch: twelve full dusk-sky scene panels from three-quarter behind tracking through drone orbit, Dutch side tracking, ramp launch, slow-motion mechanical transformation (panel 7 Unlock — both discs crack into half-shells as leg rails rotate down and foot plates unfold, panel 8 Unfold — swing arms carry the shells to shoulders and thighs as limbs unfold, panel 9 Lock falling), three-point landing and rise, ending on the mech gauntlet thumbs up with Chu on the sticks" loading="lazy">
+      <span class="meta"><b>Opening storyboard — long dramatic take (v8, redrawn from scratch, mechanical transform)</b>
+      Panel 1 opens three-quarter behind on the locked jacket back. Panels 7–9 follow isometric staging sheet v5 — <b>Unlock, Unfold, Lock</b>: both wheels split in place as both legs deploy in the same beat, swing arms carry the shells while all four limbs unfold together, suit locked and falling. Panel 12 holds the current direction: the <b>mech gauntlet</b> gives the thumbs up while Chu's paws stay on the sticks in the open cockpit. Tap to zoom.
+      <span class="file">chu-bunny-opening-storyboard-v8-373A36.png · 2560×1440</span></span>
+    </button>
+
+    <div class="sb-panels">
+      <div class="sb-panel fix"><span class="t">PANEL 1 · 0–3s</span><b>Behind ¾ — low track</b><span>Low three-quarter behind track: Chu's profile and glasses readable, locked jacket back to camera — diagonal red strap, emblem patch, cap strap, ears in a V — centred rear disc, expressway converging overhead. Never dead behind.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 2 · 3–6s</span><b>Dutch side tracking</b><span>Dutch tilt at wheel height. Huge disc wheels in foreground, ears streaming, neon reflections streaking past.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 3 · 6–9s</span><b>Drone spin to front ¾</b><span>Drone orbits and tilts to front three-quarter. Chu grinning, face visible, cap forwards, glasses glint. The orbit lives here, before the ramp — it never circles the transformation.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 4 · 9–12s</span><b>Follow — high above</b><span>Settles behind and high, steep downward follow racing toward the harbour ramp, environment sprawling open.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 5 · 12–14s</span><b>Ramp — low Dutch</b><span>Extreme low Dutch at the ramp exit. Bike launches over camera, front disc lifting, Chu leans in.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 6 · 14–16s</span><b>Airborne — slow motion</b><span>Side track in the air, profile against dusk sky and city. Chu reaches for the activation control, face determined.</span></div>
+      <div class="sb-panel fix"><span class="t">PANEL 7 · 16–19s · SLOW-MO · FROM STAGING V5</span><b>Transform 1 — Unlock</b><span>Three-quarter track, slow motion, per staging v5. Both disc wheels stay exactly where they are and crack open into half-shells while both legs rotate down on hip pivots in the same beat. Nothing vanishes, nothing arrives late.</span></div>
+      <div class="sb-panel fix"><span class="t">PANEL 8 · 19–22s · SLOW-MO · FROM STAGING V5</span><b>Transform 2 — Unfold</b><span>Three-quarter holds, per staging v5. Visible swing arms carry the disc shells to shoulders and thighs as all four limbs unfold together, gauntlets and shin guards forming, Chu in the open cockpit. Every connection drawn — no floating parts, no duplicated disc mass.</span></div>
+      <div class="sb-panel fix"><span class="t">PANEL 9 · 22–24s · SLOW-MO · FROM STAGING V5</span><b>Transform 3 — Lock, falling</b><span>Three-quarter, per staging v5. Suit locked and falling, legs ready for the landing, Chu seated visible in the open chest cockpit, face and cap clear.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 10 · 24–26s · SLOW-MO</span><b>Superhero 3-point landing</b><span>Extreme low ground level, impact hold: fist and both feet planted, cracked wet asphalt, dust and spray burst.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 11 · 26–28s</span><b>Rise — stand up</b><span>Camera low, tilts up as the suit rises slowly. Chu looks up, ears up, gaining height.</span></div>
+      <div class="sb-panel"><span class="t">PANEL 12 · 28–30s</span><b>Thumbs up — hero pose</b><span>Low hero Dutch, holds: mech gauntlet gives the thumbs up, Chu's paws on the sticks, emblem + 01 to camera, title space above.</span></div>
+    </div>
+
+    <div class="sb-calls">
+      <div class="card"><h3>Mechanical, and everything at once</h3><p>The v3-briefed take staged it sequentially — rear disc, then front disc, legs last — so the legs popped in at ~22s under a floating torso. <b>v8 kills the sequence and the cheat:</b> every suit part is visible folded on the bike before activation, the wheels split in place instead of vanishing, and swing arms, hip pivots, leg rails and foot plates carry every part through Unlock / Unfold / Lock. Same mass in, same mass out, legs never late.</p></div>
+      <div class="card"><h3>Camera rule — orbit early, three-quarter late</h3><p>Drone orbit happens in panels 1–4, <b>before the ramp</b>. The transformation itself holds <b>three-quarter</b> (panels 7–9, briefed from isometric staging sheet v5, which stays the mechanical authority) so both sides of the mechanism read together — swing arms, hip pivots and both legs visible at once, Chu's back never on screen mid-mechanism. Panel 1 opens three-quarter behind on the design-locked jacket back instead of dead behind.</p></div>
+      <div class="card"><h3>Panel 12 — who thumbs up</h3><p><b>The mech gauntlet does it; Chu's paws stay on the sticks</b> in the open cockpit. Unchanged from v4, and still superseding the Chu-paw ending boarded in v3.</p></div>
+    </div>
+
+    <div class="sb-history">
+      <h3>Version history — superseded</h3>
+      <p>Kept for the record only. v8 is the board to generate and QC against; do not feed v1–v7 into a take as the current storyboard.</p>
+      <div class="row">
+        <figure><img src="space-assets/1b6f73daaa.jpg" alt="Superseded opening storyboard version 1" loading="lazy"><figcaption><b>Storyboard v1 — superseded</b>First board of the long take.</figcaption></figure>
+        <figure><img src="space-assets/ec1cafa093.jpg" alt="Superseded opening storyboard version 2" loading="lazy"><figcaption><b>Storyboard v2 — superseded</b>Second pass on the same take.</figcaption></figure>
+        <figure><img src="space-assets/d600cf0aa5.jpg" alt="Superseded opening storyboard version 3" loading="lazy"><figcaption><b>Storyboard v3 — superseded</b>Chu-paw thumbs up ending. The delivered storyboard take was briefed from this board; its QC defects drove the re-staging.</figcaption></figure>
+        <figure><img src="space-assets/ec0313884a.jpg" alt="Superseded opening storyboard version 4" loading="lazy"><figcaption><b>Storyboard v4 — superseded</b>Mech-gauntlet ending and panel 8 mass fix, but still sequential staging and a dead-behind opening.</figcaption></figure>
+        <figure><img src="space-assets/b943876372.jpg" alt="Superseded opening storyboard version 5" loading="lazy"><figcaption><b>Storyboard v5 — superseded</b>Simultaneous transform in side profile; panels 7–9 re-derived isometric and mechanical after this board.</figcaption></figure>
+        <figure><img src="space-assets/8f09547888.jpg" alt="Superseded opening storyboard version 6" loading="lazy"><figcaption><b>Storyboard v6 — superseded, QC'd rough</b>Right staging, rough details: panel 7 wheels crack like eggshells, panel 8 shells float high, Chu shrinks into the chest in panels 9/11/12, ghost double-text under captions. Rebuilt as the v7 composite, then redrawn from scratch as v8.</figcaption></figure>
+        <figure><img src="space-assets/c3890f4ec1.jpg" alt="Superseded opening storyboard version 7" loading="lazy"><figcaption><b>Storyboard v7 — superseded, composite rejected</b>Clean panels composited with typeset captions, transform panels lifted from staging v5 — but the mixed design-sheet look didn't work. Replaced by the v8 from-scratch redraw.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSFORM -->
+  <section id="transform">
+    <div class="sec-head"><span class="no">05</span><h2>Transformation sequence</h2></div>
+    <p class="sec-sub">The sequence, re-staged as a mechanism: <b>everything deploys at once, and every part is carried there.</b> Every suit part is visible folded on the bike before activation — leg rails and foot plates under the frame, lower side panels become shin guards, upper side panels become gauntlets, rear disc shells wrap the thighs, front disc shells become the shoulders. Three beats only: <b>Unlock → Unfold → Lock</b>, staged isometric (staging sheet v5) so swing arms, hip pivots, leg rails and foot plates all read together. The wheels split in place — they never vanish — and the legs are present from frame one; they never pop in late. Press play, or step through it stage by stage. The call, mid-air off the ramp: <b>“Henkei Gattai! Kiko Usagi!”</b> — “Transform and combine!”</p>
+
+    <div class="tf-shell">
+      <div class="tf-stage">
+        <img id="tfImg" src="space-assets/2002ac6f42.jpg" alt="Stage 1: Chu seated on the red wedge bike, disc wheels front and rear" />
+        <span class="tf-count" id="tfCount">STAGE 1 / 4</span>
+      </div>
+      <div class="tf-info">
+        <h3 id="tfTitle">Bakuso Keitai — Rampage Form</h3>
+        <p class="tf-mech" id="tfMech">ORIGINAL BIKE — UNCHANGED, ORIGINAL SCALE</p>
+        <p id="tfBody">The bike as locked: angular red wedge, huge enclosed disc wheels, Chu seated low with paws on sticks and feet on plates. Everything the suit will be is already here — the transformation adds nothing.</p>
+        <ul id="tfNotes">
+          <li>Front disc → shoulder shields</li>
+          <li>Wedge nose → chest plate</li>
+          <li>Rear disc → hip and thigh armour</li>
+        </ul>
+        <div class="tf-controls">
+          <button type="button" class="primary" id="tfPlay">▶ Play sequence</button>
+          <button type="button" id="tfPrev">← Prev</button>
+          <button type="button" id="tfNext">Next →</button>
+          <span class="tf-dots" role="group" aria-label="Transformation stages">
+            <button type="button" data-tf="0" aria-pressed="true">1</button>
+            <button type="button" data-tf="1" aria-pressed="false">2</button>
+            <button type="button" data-tf="2" aria-pressed="false">3</button>
+            <button type="button" data-tf="3" aria-pressed="false">4</button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="tf-strip zoomable" data-title="Transformation staging sheet v5 isometric — Bike, Unlock, Unfold, Lock">
+      <img src="space-assets/eb06368849.jpg" alt="Transformation staging sheet v5, isometric on exact #373A36: four stages left to right — 1 Bike with leg rails and foot plates folded under the frame, 2 Unlock with both disc wheels still in place cracking open into half-shells as both legs rotate down on hip pivots, 3 Unfold with swing arms carrying the shells as all four limbs deploy together, 4 Lock with Chu seated in the open chest cockpit" loading="lazy">
+      <span class="meta"><b>Staging sheet v5 isometric — tap to zoom.</b> The current transformation reference: <b>1 Bike → 2 Unlock → 3 Unfold → 4 Lock</b>, one isometric camera throughout, on exact #373A36. Mechanical and simultaneous — at Unlock both wheels are still there, splitting in place, while the legs rotate down in the same beat; swing arms, hip pivots, leg rails and foot plates are labelled and visible, so nothing floats, vanishes or hides behind the body. This sheet supersedes staging v2 and the old five-panel strip as the animation reference for clip C07 and the storyboard v8 take.
+      <span class="file" style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--muted);display:block;margin-top:6px;word-break:break-all">chu-bunny-transform-staging-v5-isometric-373A36.png · 2048×1152 · exact #373A36</span></span>
+    </button>
+  </section>
+
+  <!-- SHEETS -->
+  <section id="sheets">
+    <div class="sec-head"><span class="no">06</span><h2>Reference sheets</h2></div>
+    <p class="sec-sub">The ground truth for every generation. Tap any sheet to view it full-size and zoom into the annotations. The first four, in this order, are the tagged reference stack used for the video test.</p>
+
+    <div class="filters" role="group" aria-label="Filter sheets">
+      <button type="button" data-filter="all" aria-pressed="true">All sheets</button>
+      <button type="button" data-filter="stack" aria-pressed="false">Video reference stack</button>
+      <button type="button" data-filter="transform" aria-pressed="false">Transform</button>
+      <button type="button" data-filter="world" aria-pressed="false">World &amp; opening</button>
+    </div>
+
+    <div class="sheet-grid" id="sheetGrid">
+      <button type="button" class="sheet" data-group="stack" data-title="Riding pose &amp; cockpit — scale lock">
+        <span class="thumb"><img src="space-assets/7ff08b6dd4.jpg" alt="Riding pose and cockpit details sheet: main side pose, cockpit close-up, foot plates, ear and cap at speed" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge lock">Scale lock</span><span class="badge">Image 1</span><span class="badge ok">Approved</span></span>
+          <h3>Riding pose &amp; cockpit</h3>
+          <p>The scale everything else answers to. Seated low, paws on sticks, feet on plates, ears above the bodywork. If Chu-to-bike proportion drifts, this sheet wins.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="stack" data-title="360° riding spec v2">
+        <span class="thumb"><img src="space-assets/e03c84f83a.jpg" alt="360 degree riding spec: eight views at 45 degree steps, same seated pose and scale" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge">Image 2</span><span class="badge ok">v2 fixed</span></span>
+          <h3>360° riding spec — v2</h3>
+          <p>Eight views at 45° steps on the locked scale. v2 regenerates the 180° rear panel as one centred disc seen edge-on (no trike read) and fixes the 315° heading.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="stack" data-title="Character turnaround">
+        <span class="thumb"><img src="space-assets/cafe82dbc3.jpg" alt="Chu Bunny character turnaround: front, three-quarter, side and back views with expression strip and palette" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge">Image 3</span><span class="badge ok">Identity lock</span></span>
+          <h3>Character turnaround</h3>
+          <p>Front / ¾ / side / back plus neutral, grin, focused and surprised expressions. Big head, plush torso, short limbs, long bunny feet — Chu does not stretch.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="stack" data-title="Bike turnaround">
+        <span class="thumb"><img src="space-assets/423a928c3a.jpg" alt="Mecha bunny bike turnaround: side profile, front and rear three-quarter, top-down, hub-centre wheel detail" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge">Image 4</span><span class="badge ok">Vehicle lock</span></span>
+          <h3>Bike turnaround</h3>
+          <p>Bike A, unchanged: angular red wedge, huge enclosed disc wheels, hub-centre steering, bunny emblem + 01. Bike length ≈ 2.6× Chu's height. No fin, no normal-motorbike parts.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="transform" data-title="Mecha suit turnaround">
+        <span class="thumb"><img src="space-assets/27e465dee0.jpg" alt="Mecha suit turnaround: front, three-quarter, side and back, Chu seated in open chest cockpit" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge ok">Approved direction</span></span>
+          <h3>Mecha suit turnaround</h3>
+          <p>Front / ¾ / side / back with component origins labelled. Chu stays the same size, seated in the open chest cockpit — the suit is big because it kept the bike's whole mass.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="transform" data-title="Same-mass transform">
+        <span class="thumb"><img src="space-assets/2455072666.jpg" alt="Same-mass transformation sheet: bike mode, four transform stages, suit mode and component mapping" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge warn">Audit: cheats flagged</span></span>
+          <h3>Same-mass transform</h3>
+          <p>Direction approved, mechanics not yet honest: the front assembly teleports, leg armour volume is invented, and Chu reads as a head on the suit. Fix sequence in Next steps.</p>
+        </span>
+      </button>
+      <button type="button" class="sheet" data-group="transform" data-title="Transformation staging sheet v5 isometric — Bike, Unlock, Unfold, Lock">
+        <span class="thumb"><img src="space-assets/eb06368849.jpg" alt="Transformation staging sheet v5 isometric: Bike, Unlock with wheels splitting in place as legs deploy, Unfold with swing arms carrying the shells, and Lock, on exact #373A36" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge lock">Current staging</span><span class="badge ok">Isometric · mechanical</span><span class="badge">2048x1152</span></span>
+          <h3>Transformation staging — v5 isometric</h3>
+          <p>1 Bike → 2 Unlock → 3 Unfold → 4 Lock, one isometric camera, exact #373A36. Wheels split in place as legs rotate down on hip pivots; swing arms carry the shells, all four limbs out together. The animation reference for clip C07 and the storyboard v8 take.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="transform" data-title="Transformation strip — five panels (superseded)">
+        <span class="thumb"><img src="space-assets/f4b70b8684.jpg" alt="Superseded transformation strip: five panels from bike mode through mid-travel to suit mode" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge warn">Superseded by staging v5</span><span class="badge warn">Panel 2 duplicates discs</span></span>
+          <h3>Transformation strip — old</h3>
+          <p>Sequential staging, kept for the record. Do not use as an animation reference: panel 2 duplicates the disc wheels, and the legs arrive late. Staging sheet v5 isometric replaces it.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="world" data-title="Environment sheet — four locations">
+        <span class="thumb"><img src="space-assets/aac81e12f6.jpg" alt="Environment sheet: garage, canal street, expressway and flooded underpass panels" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge ok">Location lock</span></span>
+          <h3>Environment sheet</h3>
+          <p>Garage, canal streets, expressway, flooded underpass — the four OP locations. Feed alongside the four-image stack for location clips C01, C02, C05, C06, C08.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="world" data-title="Key art poster — Chu on the bike">
+        <span class="thumb"><img src="space-assets/9e9587f25b.jpg" alt="Key art poster: Chu Bunny riding the red wedge bike at speed on a flat #373A36 ground, negative space on the left for title type" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge ok">Key art</span><span class="badge">2048x1152</span></span>
+          <h3>Key art poster</h3>
+          <p>Chu on the bike, Akira-poster energy, flat #373A36 ground with the left third left empty for title type. The hero graphic; title text is set in type, never generated into the image.</p>
+        </span>
+      </button>
+
+      <button type="button" class="sheet" data-group="world" data-title="Opening storyboard v8 — long dramatic take, redrawn from scratch, mechanical transform">
+        <span class="thumb"><img src="space-assets/e766be1fca.jpg" alt="Opening storyboard v8, redrawn from scratch: twelve panels of the long dramatic 30 second take with mechanical Unlock, Unfold, Lock transformation — wheels split in place, legs deploy together — ending on the mech gauntlet thumbs up" loading="lazy"><span class="zoom">TAP TO ZOOM</span></span>
+        <span class="meta">
+          <span class="badges"><span class="badge lock">Latest board</span><span class="badge ok">12 panels · 30s take</span></span>
+          <h3>Opening storyboard — v8</h3>
+          <p>Three-quarter behind → drone orbit (before the ramp) → Dutch tracking → ramp → slow-mo mechanical transform (wheels split in place, legs deploy together, swing arms carry the shells) → 3-point landing → rise → mech-gauntlet thumbs up. Redrawn from scratch with everything locked in; v1–v7 superseded. Full breakdown in the storyboard section.</p>
+        </span>
+      </button>
+    </div>
+
+    <div class="refstack">
+      <h3>Reference stack — order matters</h3>
+      <ol>
+        <li><span class="tag">@IMAGE1</span><b>Riding pose / cockpit</b><span>Scale lock, seated pose, paw &amp; foot placement</span></li>
+        <li><span class="tag">@IMAGE2</span><b>360° spec v2</b><span>Rotation read, front/rear disc geometry</span></li>
+        <li><span class="tag">@IMAGE3</span><b>Character turnaround</b><span>Chu identity, jacket, expressions</span></li>
+        <li><span class="tag">@IMAGE4</span><b>Bike turnaround</b><span>Vehicle identity, panels, emblem / 01</span></li>
+      </ol>
+    </div>
+
+    <div class="excluded">
+      <h3>Excluded — do not use as references</h3>
+      <p>Kept for the record, banned from reference stacks. Each one breaks a locked rule, and feeding them back in re-teaches the model the mistake.</p>
+      <div class="row">
+        <figure><img src="space-assets/83d5464a30.jpg" alt="Superseded riding turnaround sheet" loading="lazy"><figcaption><b>Riding turnaround</b>Wrong scale — superseded by the cockpit sheet</figcaption></figure>
+        <figure><img src="space-assets/0df098f9dc.jpg" alt="Superseded Hulkbuster-scale mecha sheet" loading="lazy"><figcaption><b>Hulkbuster pass</b>Bike enlarged, Chu shrunk — wrong</figcaption></figure>
+        <figure><img src="space-assets/f4dc189450.jpg" alt="Superseded cute-proportions suit sheet" loading="lazy"><figcaption><b>Cute-proportions suit</b>Right Chu, but the bike's mass vanished</figcaption></figure>
+        <figure><img src="space-assets/af0627a9aa.jpg" alt="Superseded 360 spec version 1" loading="lazy"><figcaption><b>360° spec v1</b>Twin rear wheels + “RRONT” typo — replaced by v2</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM VERSIONS -->
+  <section id="video">
+    <div class="sec-head"><span class="no">07</span><h2>Film versions</h2><span class="badge ok">3 delivered</span><span class="badge warn">1 QC'd — re-brief from v8</span></div>
+    <p class="sec-sub">Every film so far, playable here. All three delivered versions verified from the master files: <b>H.264, 1280×720, 24fps, AAC stereo 48kHz</b>, exact durations. The copies on this page are compressed for playback; master file names are listed under each film. The fourth version — the v3-briefed storyboard take — has been frame-QC'd; its defects are what storyboard v8 and isometric staging sheet v5 re-stage, so it is not presented as finished.</p>
+
+    <article class="film">
+      <div class="film-head"><span class="fid">FILM 1</span><h3>Bike-only test</h3><span class="badge ok">QC passed</span><span class="badge">10.000s</span></div>
+      <p class="film-sub">First Muse Video animation test, one take: roll-out, front ¾ arc, drift stop. No transformation in this clip — identity, cap and scale proven first. Tap a beat below the player to jump to it.</p>
+    <div class="video-shell">
+      <video id="testVideo" controls playsinline preload="metadata" poster="space-assets/b70bc6330f.jpg">
+        <source src="space-assets/7848b93fee.mp4" type="video/mp4">
+        Your browser can't play this video inline.
+      </video>
+    </div>
+
+    <div class="beats">
+      <button type="button" class="beat" data-seek="0">
+        <img src="space-assets/8af509aa30.jpg" alt="Side tracking shot: Chu riding the red wedge bike, ears streaming back" loading="lazy">
+        <span class="meta"><span class="t">0–3s · TAP TO PLAY</span><b>Roll-out</b><span>Low side tracking, bike accelerates, ears stream back.</span></span>
+      </button>
+      <button type="button" class="beat" data-seek="3.2">
+        <img src="space-assets/b70bc6330f.jpg" alt="Front three-quarter shot: Chu grinning at camera over the wedge nose" loading="lazy">
+        <span class="meta"><span class="t">3–7s · TAP TO PLAY</span><b>Front ¾ arc</b><span>Camera arcs around, Chu grins, glasses catch the light.</span></span>
+      </button>
+      <button type="button" class="beat" data-seek="7.2">
+        <img src="space-assets/2580d8ee87.jpg" alt="Rear three-quarter drift stop: single centred rear disc, Chu looking back" loading="lazy">
+        <span class="meta"><span class="t">7–10s · TAP TO PLAY</span><b>Drift stop</b><span>Slides to a halt, single centred rear disc, look to camera.</span></span>
+      </button>
+    </div>
+
+    <div class="video-cols">
+      <div class="card">
+        <h3>Verified from the file</h3>
+        <table class="spec">
+          <tr><td>Resolution</td><td>1280 × 720 (16:9)</td></tr>
+          <tr><td>Frame rate</td><td>24 fps</td></tr>
+          <tr><td>Duration</td><td>10.000s · 240 frames</td></tr>
+          <tr><td>Video codec</td><td>H.264</td></tr>
+          <tr><td>Audio</td><td>AAC stereo · 48 kHz</td></tr>
+          <tr><td>References</td><td>4-image stack, in order</td></tr>
+          <tr><td>Master file</td><td>chu-bunny-bike-only-test-10s.mp4</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Frame QC</h3>
+        <ul class="qc">
+          <li>Cap forwards in every sampled frame</li>
+          <li>Chu-to-bike scale matches the cockpit / 360 lock</li>
+          <li>Cute bunny proportions held — never humanoid</li>
+          <li>Enclosed disc wheels, red wedge panels, emblem visible</li>
+          <li>No fin, no normal motorcycle parts</li>
+          <li>Single centred rear disc in the stop</li>
+          <li class="note">Minor: final frame Chu reads slightly upright turning to camera — still seated. Retake that beat only if it bothers you.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="prompt">
+      <summary>The prompt that made this clip</summary>
+      <blockquote id="promptText">90s cel anime, clean ink linework, flat colour, production concept-design look — not glossy 3D, not photoreal. Chu Bunny from the third image (cute cream bunny, big head, plush torso, short arms and legs, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket over black t-shirt, face always visible) rides the angular red wedge mecha bike from the fourth image at exactly the Chu-to-bike scale in the first and second images — do not enlarge Chu, do not shrink the bike. Long low feet-forward stance, huge enclosed cream disc wheels front and rear, red side panels, black mechanical core, bunny emblem and 01 marking, paws on control sticks, feet on plates. Shot: 0–3s low side tracking as the bike rolls out and accelerates, ears streaming back; 3–7s camera arcs to front three-quarter, Chu grins, glasses catch light; 7–10s drift stop to rear three-quarter, single centred rear disc, Chu looks to camera. Neo-Tokyo street at dusk, restrained background, no readable signage or text. Audio: electric motor whine rising then falling, tyre scrub on the drift, light wind, no dialogue, no music. Hard negatives: no fin or upright plates anywhere, no normal motorcycle parts (no forks, fuel tank, stepped seat, swingarm, clip-ons), cap never backwards, Chu never tall or humanoid, no extra ears or limbs, no transformation in this clip.</blockquote>
+      <button type="button" class="copy-btn" id="copyPrompt">Copy prompt</button>
+    </details>    </article>
+
+    <article class="film">
+      <div class="film-head"><span class="fid">FILM 2</span><h3>Transformation sequence</h3><span class="badge warn">Known defect — leg rails</span><span class="badge">10.000s</span></div>
+      <p class="film-sub">The bike stands up around Chu in one unbroken clip: plant, rear disc splits into leg armour, front assembly travels, suit locks with Chu seated in the open chest, cap forwards and face visible throughout.</p>
+      <div class="video-shell">
+        <video controls playsinline preload="none" poster="space-assets/c678b0bd56.jpg">
+          <source src="space-assets/e011b4fbd7.mp4" type="video/mp4">
+          Your browser can't play this video inline.
+        </video>
+      </div>
+      <div class="film-meta">
+        <div class="card">
+          <h3>Verified from the file</h3>
+          <table class="spec">
+            <tr><td>Resolution</td><td>1280 × 720 (16:9)</td></tr>
+            <tr><td>Frame rate</td><td>24 fps</td></tr>
+            <tr><td>Duration</td><td>10.000s · 240 frames</td></tr>
+            <tr><td>Codecs</td><td>H.264 · AAC stereo 48 kHz</td></tr>
+            <tr><td>References</td><td>Cockpit lock, 360° v2, transform sheet, suit</td></tr>
+          </table>
+          <p class="file">Master: chu-bunny-transformation-sequence-10s.mp4</p>
+        </div>
+        <div class="card">
+          <h3>Frame QC</h3>
+          <ul class="qc">
+            <li>Cap forwards, cute proportions and scale lock held</li>
+            <li>Emblem + 01 read on the locked suit; no fin</li>
+            <li>Chu seated and visible in the open chest at the lock</li>
+            <li class="note">Known defect: mid-transform leg rails read skinny before the leg armour volume arrives. Prompt against it in every transform take.</li>
+            <li class="note">Take 2 was worse (panels near Chu's ears, final legs cropped) and was rejected — this is take 1.</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="contact-strip zoomable" data-title="Transformation sequence — QC contact sheet">
+        <img src="space-assets/518c9b3145.jpg" alt="QC contact sheet for the transformation sequence: sampled frames from bike mode through mid-transform to the locked suit" loading="lazy">
+        <span class="meta"><b>QC contact sheet — tap to zoom.</b> Sampled frames across the 10s: bike, plant, travel, lock. The skinny leg-rail beat is the mid-transform frame to beat next time.</span>
+      </button>
+    </article>
+
+    <article class="film">
+      <div class="film-head"><span class="fid">FILM 3</span><h3>Opening — continuous 30s test</h3><span class="badge ok">Single take held</span><span class="badge warn">Known defect — leg rails</span><span class="badge">30.000s</span></div>
+      <p class="film-sub">Proof that one continuous 30s shot is possible: 0–8s harbour roll-out, 8–12s drift stop and stabilisers, 12–22s mechanical transformation, 22–30s suit hero steps and pose hold. No cuts, identity held end to end.</p>
+      <div class="video-shell">
+        <video controls playsinline preload="none" poster="space-assets/06d6d81c56.jpg">
+          <source src="space-assets/86dc9401f2.mp4" type="video/mp4">
+          Your browser can't play this video inline.
+        </video>
+      </div>
+      <div class="film-meta">
+        <div class="card">
+          <h3>Verified from the file</h3>
+          <table class="spec">
+            <tr><td>Resolution</td><td>1280 × 720 (16:9)</td></tr>
+            <tr><td>Frame rate</td><td>24 fps</td></tr>
+            <tr><td>Duration</td><td>30.000s · 720 frames</td></tr>
+            <tr><td>Codecs</td><td>H.264 · AAC stereo 48 kHz</td></tr>
+            <tr><td>References</td><td>Cockpit lock, 360° v2, transform sheet, suit</td></tr>
+          </table>
+          <p class="file">Master: chu-bunny-opening-30s.mp4</p>
+        </div>
+        <div class="card">
+          <h3>Frame QC</h3>
+          <ul class="qc">
+            <li>Cap forwards, scale lock, cute proportions held for 30s</li>
+            <li>Emblem + 01 read; no fin, no normal motorcycle parts</li>
+            <li>One readable continuous move, no scene resets</li>
+            <li class="note">Known defect: mid-transform legs read skinny around 17–20s before armour volume arrives — same beat as Film 2.</li>
+            <li class="note">Minor: red glow at the wheels in early frames.</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="contact-strip zoomable" data-title="Opening 30s test — QC contact sheet">
+        <img src="space-assets/f66112780f.jpg" alt="QC contact sheet for the 30 second opening test: sampled frames from harbour roll-out through transformation to the suit hero pose" loading="lazy">
+        <span class="meta"><b>QC contact sheet — tap to zoom.</b> Frames sampled across the full 30s (1s to 29.5s): roll-out, drift stop, transform, hero hold.</span>
+      </button>
+    </article>
+
+    <div class="inflight">
+      <h3>Film 4 — storyboard take <span class="badge warn">QC'd — superseded staging</span></h3>
+      <p>The 30s take briefed from <b>storyboard v3</b> landed and was QC'd frame by frame. Riding section strong; the transformation is where it breaks: Chu's back morphs in the dead-behind opening (0–2s), skinny rails dangle at ~16.5s, duplicated discs return at ~17–18s, torso and gauntlets form with <b>no legs at all</b> (19–21s), then the legs pop in at ~22s, and Chu ends merged into the chest instead of seated in the open cockpit. Diagnosis: sequential staging plus an orbiting camera. <b>Storyboard v8 + isometric staging sheet v5 are the fix</b> — mechanical simultaneous deployment, wheels splitting in place, three-quarter transform camera, three-quarter behind opening — and the next take briefs from them. This take is not a finished version.</p>
+    </div>
+
+    <div class="home-note">
+      <h3>Where the work happens now</h3>
+      <p>All anime/animation work has moved out of Main chat into the <b>“KIKO USAGI CHU! — Project”</b> side chat — that's the project home from here: QC, revisions and next shots all happen there, and this Space is updated from it. Project index: <span class="file">workspace/goals/chu-bunny-90s-anime-mecha-project/files/PROJECT-MAP.md</span></p>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules">
+    <div class="sec-head"><span class="no">08</span><h2>Design rules</h2></div>
+    <p class="sec-sub">Hard constraints for every sheet and every generation. These came out of corrections, not taste — breaking one is how earlier passes got binned.</p>
+
+    <div class="rules">
+      <div class="rule hero-rule">
+        <span class="n">RULE 00</span>
+        <h3>Chu stays a cute bunny. Always.</h3>
+        <p>Big head, plush torso, short arms and legs, long bunny feet, pilot jacket over black tee — in bike mode, mid-transform and in the suit. Never tall, never humanoid, head size never changes. The machine gets big around Chu; Chu never shrinks to fit it.</p>
+      </div>
+      <div class="rule"><span class="n">RULE 01</span><h3>Cap forwards</h3><p>Rust-red baseball cap, brim over the forehead, in every view and every frame. Never backwards, never sideways, never lifted off by speed.</p></div>
+      <div class="rule"><span class="n">RULE 02</span><h3>Face always visible</h3><p>Round black glasses on, ears clear of bodywork. Chu's ears are the only verticals in frame — soft against hard machine shapes.</p></div>
+      <div class="rule"><span class="n">RULE 03</span><h3>Nothing floats</h3><p>Every transforming panel rides a visible hinge, pivot, rail, strut or linkage. If a part is mid-move, its support is drawn underneath it.</p></div>
+      <div class="rule"><span class="n">RULE 04</span><h3>Same mass in, same mass out</h3><p>The suit is built from the whole bike. No volume appears, none disappears, no part changes size between modes.</p></div>
+      <div class="rule"><span class="n">RULE 05</span><h3>Original bike, original scale</h3><p>The bike and Chu's size on it were right from the start. Never enlarge the bike or shrink Chu to make the suit read bigger.</p></div>
+      <div class="rule"><span class="n">RULE 06</span><h3>No fin. No normal bike.</h3><p>No ear-fin, tail fin or upright plates. No forks, fuel tank, stepped seat, swingarm or clip-ons. Long, low, feet-forward, enclosed discs.</p></div>
+      <div class="rule"><span class="n">RULE 07</span><h3>Sheets on #373A36</h3><p>Concept sheets sit on exact #373A36. Clean anime concept design, flat cel, clean ink — no glossy 3D, no airbrushed gradients.</p></div>
+      <div class="rule"><span class="n">RULE 08</span><h3>Mechanical — and simultaneous</h3><p>The transformation is a mechanism, not a morph, and everything deploys at once: Unlock, Unfold, Lock. Wheels split in place and never vanish; swing arms, hip pivots, leg rails and foot plates visibly carry every part — no floating parts, no hidden connections. Legs present from frame one, never popping in late; transform staged isometric three-quarter, orbit before the ramp only.</p></div>
+      <div class="rule"><span class="n">RULE 09</span><h3>No music. Ever.</h3><p>No music or score on any animation, ever: foley and sound effects only — Fooch adds his own music. Chu saying “Chu!” is allowed.</p></div>
+    </div>
+
+    <div class="palette" aria-label="Palette — tap a swatch to copy its hex">
+      <button type="button" class="swatch" data-hex="#C8432B"><i style="background:#C8432B"></i><span class="meta"><b>Rust red</b><span>#C8432B</span></span></button>
+      <button type="button" class="swatch" data-hex="#F2E8D5"><i style="background:#F2E8D5"></i><span class="meta"><b>Cream</b><span>#F2E8D5</span></span></button>
+      <button type="button" class="swatch" data-hex="#1B1B1F"><i style="background:#1B1B1F"></i><span class="meta"><b>Black</b><span>#1B1B1F</span></span></button>
+      <button type="button" class="swatch" data-hex="#F2A9A0"><i style="background:#F2A9A0"></i><span class="meta"><b>Inner-ear pink</b><span>#F2A9A0</span></span></button>
+      <button type="button" class="swatch" data-hex="#6B6F76"><i style="background:#6B6F76"></i><span class="meta"><b>Grey</b><span>#6B6F76</span></span></button>
+      <button type="button" class="swatch" data-hex="#373A36"><i style="background:#373A36"></i><span class="meta"><b>Sheet ground</b><span>#373A36</span></span></button>
+    </div>
+    <p class="palette-note" id="copyNote">Tap a swatch to copy its hex.</p>
+
+    <div class="mapping">
+      <h3>Component mapping — same part, new place</h3>
+      <p>Where every piece of the bike ends up in suit mode. This is the mass audit: if a part isn't in this table, it doesn't exist.</p>
+      <div class="map-row"><span class="from">Front disc wheel</span><span class="via">— split on hub →</span><span class="to">Two shoulder shields (emblem + 01 out)</span></div>
+      <div class="map-row"><span class="from">Wedge nose shell</span><span class="via">— hinge up →</span><span class="to">Chest plate</span></div>
+      <div class="map-row"><span class="from">Upper side panels</span><span class="via">— hinge down →</span><span class="to">Forearms / gauntlets</span></div>
+      <div class="map-row"><span class="from">Lower side panels</span><span class="via">— hinge down →</span><span class="to">Shin guards</span></div>
+      <div class="map-row"><span class="from">Black spine frame</span><span class="via">— telescopes →</span><span class="to">Spine, pelvis &amp; open cockpit</span></div>
+      <div class="map-row"><span class="from">Leg rails + foot plates</span><span class="via">— telescope down at Unlock →</span><span class="to">Legs &amp; blocky feet, present from frame one</span></div>
+      <div class="map-row"><span class="from">Rear disc wheel</span><span class="via">— split on hub →</span><span class="to">Hip / thigh armour</span></div>
+    </div>
+  </section>
+
+  <!-- MAKE A CHARACTER -->
+  <section id="make">
+    <div class="sec-head"><span class="no">09</span><h2>Make a character like Chu — the prompt playbook</h2></div>
+    <p class="sec-sub">The exact process that built Chu, written so it works for any character: design one hero image, turn it into views, lock the specs, design the vehicle around the pilot, shoot every angle, then animate. Each step has a fill-in template prompt, the Chu version that actually ran, and the sheet it produced — tap any example to zoom. One rule runs through all of it: <b>lock one thing at a time, and every approved sheet becomes the reference for the next step.</b></p>
+
+    <div class="pb-formula">
+      <h3>First: write the identity sentence</h3>
+      <p>Before any image, write one sentence that describes your character completely, then paste it <b>word for word</b> into every prompt from now on. Models drift; a repeated sentence is the anchor. Ours took three corrections to settle — cute bunny proportions, cap forwards, face visible — and it has not changed since.</p>
+      <div class="formula"><span>species + body</span><i>+</i><span>silhouette</span><i>+</i><span>face</span><i>+</i><span>signature clothing</span><i>+</i><span>palette</span><i>+</i><span>never list</span></div>
+    </div>
+
+    <div class="pb-identity">
+      <h3>Chu's identity sentence — the worked example</h3>
+      <blockquote id="pb-identity-text">Chu Bunny: a cute cream bunny, big head, plush torso, short arms and legs, long bunny feet, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket over a black t-shirt, face always visible. Never tall, never humanoid, cap never backwards.</blockquote>
+      <button type="button" class="copy-btn" data-copy="pb-identity-text">Copy prompt</button>
+    </div>
+
+    <div class="world-rules" style="margin:0 0 26px">
+      <div class="card"><h3>Repeat it verbatim</h3><p>Same identity sentence, same style line, same never-list in every prompt. Paraphrasing is how a cap ends up backwards.</p></div>
+      <div class="card"><h3>One lock at a time</h3><p>Character first, then views, then specs, then vehicle. If everything is new in one image, nothing can be approved.</p></div>
+      <div class="card"><h3>Sheets feed sheets</h3><p>Each approved sheet is fed into the next generation as a tagged reference (@IMAGE1, @IMAGE2…). Order matters — scale lock first.</p></div>
+      <div class="card"><h3>Correct surgically</h3><p>Name one error, regenerate one panel, ban the bad version from references. Feeding a mistake back in re-teaches it.</p></div>
+    </div>
+
+    <div class="pb-steps">
+
+      <!-- STEP 1 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 1 result — Chu's design read">
+          <img src="space-assets/b70bc6330f.jpg" alt="Chu Bunny front three-quarter: big head, long ears, rust-red cap forwards, round glasses, cream pilot jacket, grinning" loading="lazy">
+          <span class="pb-cap"><b>Example — the design read</b>Silhouette, ears, cap, glasses, jacket: readable at thumbnail size. That's the test a hero design has to pass.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 1 · DESIGN THE CHARACTER</span>
+          <h3>One hero image</h3>
+          <p>Start with a single full-body hero pose, not a sheet. You're choosing <b>silhouette, proportions and signature items</b> — the things that must survive every later angle. Generate several, pick one, and be ruthless: Chu's first passes went humanoid, and the fix was naming the proportions in the identity sentence ("big head, plush torso, short limbs"), not asking for "cuter".</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>Nothing yet — text only, or one mood reference. This is the one step with no character reference.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>Body proportions, face, one signature item worn one way (cap forwards), 4–6 palette colours.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t1">[STYLE: e.g. 90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal]. Full-body character design of [NAME]: [species + body proportions, stated numerically if you can — head size, torso, limb length], [face: eyes, glasses, expression], [signature clothing item + exactly how it's worn], [outfit], [palette: 4–6 colours]. Single hero pose, three-quarter view, standing, whole body in frame including feet, plain flat background [HEX]. Silhouette must read at thumbnail size. Hard negatives: never [the drift you fear most — tall/humanoid], [signature item] never [worn the wrong way], no extra limbs, no text, no logo.</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t1">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version</summary>
+            <blockquote id="pb-c1">90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal. Full-body character design of Chu Bunny: a cute cream bunny, big head, plush torso, short arms and legs, long bunny feet, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket over a black t-shirt, face always visible, confident grin. Single hero pose, three-quarter view, whole body in frame, plain flat background #373A36. Hard negatives: never tall, never humanoid, cap never backwards, no extra ears or limbs, no text.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c1">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>Could you recognise them as a black silhouette? If not, the design isn't locked yet.</li>
+            <li>Write down every correction you made — they become your never-list.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 2 result — character turnaround sheet">
+          <img src="space-assets/cafe82dbc3.jpg" alt="Chu Bunny character turnaround: front, three-quarter, side and back views with expression strip and palette" loading="lazy">
+          <span class="pb-cap"><b>Example — character turnaround</b>Front / ¾ / side / back on one baseline, expressions and palette on the same sheet. This became @IMAGE3 in the video stack.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 2 · DO UP THE VIEWS</span>
+          <h3>Turnaround sheet</h3>
+          <p>Feed the approved hero back in and ask for the same character from every side, <b>same height, same baseline, same head size</b> in every view. Add an expression strip now — neutral, grin, focused, surprised — because a face that only works in one expression will break in animation. The back view matters: jacket patch, tail and cap strap were all decided here, not improvised later.</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>Step 1 hero as @IMAGE1. Identity sentence repeated verbatim.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>All four views agree: ear length, head size, outfit details front and back.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t2">[STYLE LINE, VERBATIM]. Character turnaround sheet of [NAME] from @IMAGE1 — [IDENTITY SENTENCE, VERBATIM]. Four full-body views in a row on one baseline, all exactly the same height and head size: front, front three-quarter, side profile, back. Below: expression strip (neutral, grin, focused, surprised) and palette swatches with hex labels. Plain flat background [HEX], clean concept-sheet layout, small view labels. Hard negatives: [NEVER-LIST], no view taller or slimmer than another, no outfit changes between views, no extra limbs.</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t2">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version</summary>
+            <blockquote id="pb-c2">90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal. Character turnaround sheet of Chu Bunny from the first image — cute cream bunny, big head, plush torso, short arms and legs, long bunny feet, long upright ears with pink inner ears, rust-red baseball cap worn forwards, round black glasses, cream pilot jacket over black t-shirt, face visible. Four full-body views on one baseline, same height and head size: front, front three-quarter, side, back (jacket back patch, tail, cap back strap visible). Expression strip: neutral, grin, focused, surprised. Palette swatches. Plain flat background #373A36. Hard negatives: never tall or humanoid, cap never backwards in any view, ears the same length in every view.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c2">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>Measure head height across views — drift here becomes drift in every clip.</li>
+            <li class="warn">Check the back view hardest; it's the one models invent.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 3 result — riding pose and cockpit spec, the scale lock">
+          <img src="space-assets/7ff08b6dd4.jpg" alt="Riding pose and cockpit details sheet: main side pose, cockpit close-up, foot plates, ear and cap at speed" loading="lazy">
+          <span class="pb-cap"><b>Example — pose &amp; cockpit spec</b>The scale lock: seated height against disc-wheel diameter, paw and foot placement, ear behaviour at speed. @IMAGE1 in every video stack.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 3 · CHARACTER SPECS</span>
+          <h3>Measurements, not vibes</h3>
+          <p>This is the step most people skip and the one that saved Chu. Turn the design into <b>numbers and ratios</b>: head-to-body, ear length, seated height against a known object, palette hexes, detail callouts. Our scale lock — Chu's seated height tied to disc-wheel diameter and bike length (bike ≈ 2.6× Chu's height) — is what stopped the suit shrinking Chu and the bike growing. When two sheets disagree, the spec sheet wins; say so in the prompt.</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>Turnaround as @IMAGE1. Your measured ratios written into the prompt.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>One sheet declared the scale lock; every later prompt names it as the authority.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t3">[STYLE LINE, VERBATIM]. Character specification sheet of [NAME] from @IMAGE1 — [IDENTITY SENTENCE, VERBATIM]. Main pose: [the pose they'll be animated in most — seated/standing/action], drawn at exact scale with dimension lines: [head-to-body ratio], [signature feature length], [seated/standing height against a reference object]. Detail callout panels: [face + signature item], [hands/paws on controls], [feet placement], [feature behaviour in motion — ears/hair at speed]. Palette swatches with hex codes. Plain flat background [HEX], annotated concept-sheet layout. This sheet is the scale authority for all later work. Hard negatives: [NEVER-LIST], no proportion changes from @IMAGE1.</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t3">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version</summary>
+            <blockquote id="pb-c3">90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal. Riding pose and cockpit specification sheet of Chu Bunny from the first image — cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red cap worn forwards, round black glasses, cream pilot jacket, face visible — seated low in the open cockpit of the red wedge bike at exact locked scale: seated height measured against the enclosed disc-wheel diameter, bike length 2.6× Chu's standing height, paws on control sticks, feet flat on plates. Detail panels: cockpit close-up, foot plates, ears and cap at speed (cap stays on, forwards). Palette swatches with hex. Plain flat background #373A36. This sheet is the scale lock. Hard negatives: never tall or humanoid, do not enlarge Chu, do not shrink the bike, cap never backwards.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c3">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>Give ratios, not adjectives: "2.6×" survives generation, "big bike, small bunny" doesn't.</li>
+            <li>Spec the contact points — paws on sticks, feet on plates — or hands will float in clips.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 4 result — bike turnaround, the vehicle lock">
+          <img src="space-assets/423a928c3a.jpg" alt="Mecha bunny bike turnaround: side profile, front and rear three-quarter, top-down, hub-centre wheel detail" loading="lazy">
+          <span class="pb-cap"><b>Example — bike turnaround</b>Bike A unchanged since approval: angular red wedge, huge enclosed disc wheels, emblem + 01. @IMAGE4, the vehicle lock.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 4 · DESIGN THE VEHICLE</span>
+          <h3>Built around the pilot</h3>
+          <p>Design the vehicle <b>to the character's spec</b>, not the other way round — Chu's bike fits a bunny because the cockpit was drawn from the scale lock. Decide the silhouette in one side profile first (long, low, feet-forward, enclosed discs), list every major part, and ban the generic version explicitly: "no forks, fuel tank, stepped seat, swingarm or clip-ons" is why ours never reads as a normal motorbike. If it transforms, the parts list you write now is the mass audit later — every part needs a second job.</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>Spec sheet as @IMAGE1 so the cockpit is sized to the pilot from the first sketch.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>Side-profile silhouette, parts list, markings, banned generic parts.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t4">[STYLE LINE, VERBATIM]. Vehicle design sheet: [VEHICLE NAME], a [type] built around [NAME] at the exact scale in @IMAGE1 — cockpit sized to the pilot, pilot seated [pose, contact points]. Silhouette: [three shape words — e.g. angular wedge, long and low, huge enclosed disc wheels]. Major parts, each labelled: [part 1], [part 2], [part 3], [markings/emblem/number]. Views: side profile (hero), front three-quarter, rear three-quarter, top-down, one mechanical detail callout. Palette: [colours + hex]. Plain flat background [HEX]. Hard negatives: no [generic parts of this vehicle type], no [unwanted feature — fin/wing/spoiler], do not enlarge the vehicle or shrink the pilot, no readable text except [marking].</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t4">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version</summary>
+            <blockquote id="pb-c4">90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal. Vehicle turnaround sheet: Unit 01, an angular red wedge mecha bike built around Chu Bunny at the exact scale in the first image, long low feet-forward stance, Chu seated low in the open cockpit, paws on control sticks, feet on plates, ears clear of the bodywork. Huge enclosed cream disc wheels front and rear, hub-centre steering, red side panels, black mechanical core, bunny emblem and 01 marking. Views: side profile, front three-quarter, rear three-quarter, top-down, hub-centre wheel detail. Plain flat background #373A36. Hard negatives: no fin or upright plates anywhere, no normal motorcycle parts (no forks, fuel tank, stepped seat, swingarm, clip-ons), do not enlarge the bike, do not shrink Chu.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c4">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>Approve the side profile before asking for other views — silhouette first, details second.</li>
+            <li class="warn">Once approved, the vehicle is frozen. Fix later problems in the other mode, not by resizing this one.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 5 result — 360° riding spec v2, eight angles">
+          <img src="space-assets/e03c84f83a.jpg" alt="360 degree riding spec: eight views at 45 degree steps, same seated pose and scale" loading="lazy">
+          <span class="pb-cap"><b>Example — 360° spec v2</b>Eight views at 45° steps, same pose and scale. v1's rear view invented twin wheels; v2 regenerated that one panel. @IMAGE2.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 5 · ANGLES — CHARACTER + VEHICLE TOGETHER</span>
+          <h3>The 360° sheet</h3>
+          <p>Now combine them: character on/in the vehicle, rotated through <b>eight views at 45° steps</b> (0° front, 45°, 90° side, 135°, 180° rear, 225°, 270°, 315°), same pose, same scale throughout. This sheet is what teaches a video model what the rear three-quarter looks like before you ask for a drift stop. Audit it panel by panel — our v1 drew two rear wheels side by side at 180° (a trike) and labelled 315° "RRONT"; the fix was regenerating that single panel against the scale lock, not redoing the sheet.</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>Scale lock @IMAGE1, character @IMAGE2, vehicle @IMAGE3 — in that order.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>Front and rear geometry agree; single centred rear disc; headings spelled correctly.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t5">[STYLE LINE, VERBATIM]. 360-degree rotation specification sheet: [NAME] — [IDENTITY SENTENCE, VERBATIM] — [seated in/on VEHICLE] at exactly the scale in @IMAGE1, same pose in every panel. Eight views at 45-degree steps, labelled: 0° front, 45° front three-quarter, 90° side, 135° rear three-quarter, 180° rear, 225° rear three-quarter, 270° opposite side, 315° front three-quarter. [Key geometry stated per view — e.g. rear view: one single centred enclosed disc seen edge-on, side panels either side]. Plain flat background [HEX]. Hard negatives: [NEVER-LIST], no duplicated wheels/parts in any view, no scale change between panels, labels spelled correctly.</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t5">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version</summary>
+            <blockquote id="pb-c5">90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal. 360-degree riding specification sheet: Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red cap worn forwards, round black glasses, cream pilot jacket, face visible) seated on the angular red wedge mecha bike at exactly the scale in the first image, paws on sticks, feet on plates, same seated pose in every panel. Eight views at 45° steps: 0° front, 45° front three-quarter, 90° side, 135° rear three-quarter, 180° rear, 225° rear three-quarter, 270° opposite side, 315° front three-quarter. Rear view: one single centred enclosed disc wheel seen edge-on under Chu, red side panels either side — never two rear wheels. Plain flat background #373A36. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, never tall or humanoid, no duplicated wheels.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c5">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>Read every label and count every wheel, ear and limb in every panel.</li>
+            <li>Then list your camera angles for animation: side tracking, front ¾, rear ¾, cockpit close-up, low hero — each maps to a panel here.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- STEP 6 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 6 result — transformation staging sheet v5 isometric">
+          <img src="space-assets/eb06368849.jpg" alt="Transformation staging sheet v5 isometric: Bike, Unlock, Unfold and Lock on exact #373A36, wheels splitting in place, swing arms and hip pivots labelled" loading="lazy">
+          <span class="pb-cap"><b>Example — staging sheet v5 isometric</b>Bike → Unlock → Unfold → Lock, one isometric camera. The earlier strip staged it sequentially and the legs popped in late on film; v5 deploys everything at once, mechanically — wheels split in place, swing arms carry the shells.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 6 · SECOND MODE / TRANSFORMATION (IF IT HAS ONE)</span>
+          <h3>Same mass, drawn mechanism</h3>
+          <p>Write the <b>component mapping table before generating</b> — front disc → shoulder shields, nose → chest plate, upper side panels → gauntlets, lower side panels → shin guards, rear disc → thigh armour — then prompt the stages as a mechanism, <b>isometric so the whole mechanism reads together</b>: <b>Unlock, Unfold, Lock, everything deploying simultaneously</b>, wheels splitting in place rather than vanishing, every moving part carried by a named swing arm, hip pivot, hinge, rail or strut — nothing floating, no connections hidden behind the body. Our failures were all here: mass vanishing, parts floating, legs popping in after a floating torso. Sequential staging caused the last one — if a part is mentioned late in the prompt, it appears late on screen. Each failure is now a line in the prompt. The pilot stays the same size and visible throughout; the machine gets big around them.</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>Scale lock, 360°, character, vehicle — plus your mapping table pasted into the prompt.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>Every part accounted for in both modes; no stage requires a part to teleport.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t6">[STYLE LINE, VERBATIM]. Transformation sequence sheet, [N] panels left to right, same camera, plain flat background [HEX]: [NAME] — [IDENTITY SENTENCE, VERBATIM] — stays the same size and visible throughout as [VEHICLE] transforms into [SECOND MODE] around them. Component mapping, exact: [part A] → [new place A]; [part B] → [new place B]; [part C] → [new place C]. Stages, simultaneous deployment, isometric camera throughout: 1) unlock — [every seam opens at once; wheels/panels split in place and stay visible, never vanish; legs/supports deploy in the same beat as every other assembly, present from frame one]; 2) unfold — [all limbs/assemblies move at once, carried by named swing arms/pivots/hinges/rails, supported, clear of the pilot, no hidden connections]; 3) lock — [final mode clamps shut, pilot visible in position]. Never stage parts sequentially: anything mentioned late appears late. Same mass throughout: no part appears, disappears, duplicates or changes size. Hard negatives: no floating parts, no morphing, [NEVER-LIST].</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t6">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version</summary>
+            <blockquote id="pb-c6">90s cel anime, clean ink, flat colour, production concept design — not glossy 3D, not photoreal. Transformation staging sheet, four panels left to right (1 Bike, 2 Unlock, 3 Unfold, 4 Lock), same isometric camera throughout, plain flat background #373A36: Chu Bunny (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red cap worn forwards, round black glasses, cream pilot jacket, face always visible, same size throughout) seated in the open cockpit as the red wedge bike transforms into the mecha suit around Chu. Component mapping, exact: front disc wheel splits into shoulder shields with emblem and 01; wedge nose hinges up as chest plate; upper side panels become gauntlets; lower side panels become shin guards; rear disc splits into hip and thigh armour; leg rails and foot plates folded under the frame become the legs. Stages, simultaneous and mechanical: Unlock — seams pop, both disc wheels stay in place and crack open into half-shells while both legs rotate down on hip pivots and arms unfold; Unfold — all four limbs swing out at once, visible swing arms carry the shells to shoulders and thighs, gauntlets and shin guards forming, supported by swing arms, pivots and struts clear of Chu's ears, nothing floating or hidden; Lock — chest, gauntlets and shin guards clamp, Chu seated visible in the open chest. Same mass throughout. Hard negatives: no floating parts, no morphing, no duplicated wheels, legs never appear late, no fin, cap never backwards, never tall or humanoid.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c6">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>Audit each panel: can you point at the support under every moving part?</li>
+            <li class="warn">A panel that cheats gets banned from references, not quietly kept — our old strip is marked superseded above for exactly this reason.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- STEP 7 -->
+      <article class="pb-step">
+        <button type="button" class="pb-shot zoomable" data-title="Step 7 result — bike-only animation test frame">
+          <img src="space-assets/b70bc6330f.jpg" alt="Frame from the 10 second bike-only animation test: Chu riding the red wedge bike at dusk" loading="lazy">
+          <span class="pb-cap"><b>Example — first animation test</b>10s, 1280×720, 24fps verified from the file. One take, three timed beats, no transformation — identity first, spectacle later.</span>
+        </button>
+        <div>
+          <span class="pb-kicker">STEP 7 · ANIMATE — REFERENCE STACK + TIMED BEATS</span>
+          <h3>First clip: prove identity</h3>
+          <p>Feed the sheets as an ordered stack — <b>@IMAGE1 scale lock, @IMAGE2 360°, @IMAGE3 character, @IMAGE4 vehicle</b> — and refer to them by position in the prompt ("Chu from the third image, at the scale in the first"). Write the shot as timed beats with camera moves, state the audio, and end with hard negatives. Keep the first clip simple: our bike-only test (roll-out → front ¾ arc → drift stop) proved cap, ears and scale before any transformation was attempted. Then verify the delivered file's real resolution, frame rate and duration, and QC sampled frames — don't trust the request spec.</p>
+          <div class="pb-io">
+            <div><b>FEED IN</b>The four-sheet stack in order; environment sheet added for location clips.</div>
+            <div><b>LOCK BEFORE MOVING ON</b>Identity holds for the full clip; file spec measured, not assumed.</div>
+          </div>
+          <div class="prompt-box">
+            <span class="pb-label">TEMPLATE — FILL THE BRACKETS</span>
+            <pre id="pb-t7">[STYLE LINE, VERBATIM]. [NAME] from the third image — [IDENTITY SENTENCE, VERBATIM] — [action] with [VEHICLE] from the fourth image at exactly the scale in the first and second images; do not enlarge [NAME], do not shrink the [vehicle]. Shot, [duration]s, 16:9: 0–[x]s [camera move + action]; [x]–[y]s [camera move + expression beat]; [y]–[end]s [ending pose, look to camera]. Setting: [location, time of day], restrained background, no readable signage or text. Audio: [sounds], no dialogue, no music. Hard negatives: [NEVER-LIST], no extra ears or limbs, [anything not in this clip — e.g. no transformation in this clip].</pre>
+            <button type="button" class="copy-btn" data-copy="pb-t7">Copy prompt</button>
+          </div>
+          <details class="pb-example">
+            <summary>The Chu version (summary — full prompt in the video test section)</summary>
+            <blockquote id="pb-c7">90s cel anime, clean ink, flat colour — not glossy 3D, not photoreal. Chu Bunny from the third image (cute cream bunny, big head, plush torso, short limbs, long upright ears with pink inner ears, rust-red cap worn forwards, round black glasses, cream pilot jacket, face always visible) rides the angular red wedge mecha bike from the fourth image at exactly the Chu-to-bike scale in the first and second images. Shot, 10s, 16:9: 0–3s low side tracking roll-out, ears streaming; 3–7s camera arcs to front three-quarter, Chu grins; 7–10s drift stop to rear three-quarter, single centred rear disc, look to camera. Neo-Tokyo street at dusk, no readable signage. Audio: electric motor whine, tyre scrub, light wind, no dialogue, no music. Hard negatives: no fin, no normal motorcycle parts, cap never backwards, never tall or humanoid, no transformation in this clip.</blockquote>
+            <button type="button" class="copy-btn" data-copy="pb-c7">Copy prompt</button>
+          </details>
+          <ul class="pb-check">
+            <li>QC frames at the start, middle and end: cap direction, ear count, scale against the spec sheet.</li>
+            <li>Shot length is a test, not a promise: 10s was proven here first, then a continuous 30s opening test held end to end (see Film versions and the shot-length plan).</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="pb-fixes">
+      <h3>The correction loop — what we actually said</h3>
+      <p>Every locked rule on this page started as one of these corrections. When a generation breaks, don't re-roll and hope: name the single error, state the locked truth, regenerate the smallest piece that contains it.</p>
+      <div class="fix-row"><b>Character went humanoid</b><span><span class="say">"You are humanoid now. You should still be cute and bunny-like, riding the bike, wearing the jacket. Redo to fit your proportions."</span> → proportions went into the identity sentence permanently.</span></div>
+      <div class="fix-row"><b>Signature item flipped</b><span><span class="say">"Baseball cap — never turn it around."</span> → "cap worn forwards" in every prompt, "cap never backwards" in every never-list.</span></div>
+      <div class="fix-row"><b>Mass vanished between modes</b><span><span class="say">"The original bike is right. It was the suit that was wrong — the mass went away from it."</span> → component mapping table + "same mass in, same mass out"; never resize the approved vehicle.</span></div>
+      <div class="fix-row"><b>Parts floating mid-transform</b><span><span class="say">"Transforming parts can't float. It has to be mechanical below it."</span> → every travel stage names its hinge, arm or rail, supported from below.</span></div>
+      <div class="fix-row"><b>Background drifted</b><span><span class="say">"Background should be #373A36."</span> → exact hex in every sheet prompt; flatten afterwards if a panel comes back textured.</span></div>
+      <div class="fix-row"><b>One panel wrong (twin rear wheels, typo)</b><span>Regenerate that single panel against the scale lock, keep the rest of the sheet, mark the old version excluded. Whole-sheet re-rolls trade one error for three new ones.</span></div>
+      <div class="fix-row"><b>Wrong-scale sheet exists</b><span>Ban it from reference stacks by name and keep it visible in an excluded row — a banned sheet you can see is safer than one someone re-feeds by accident.</span></div>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section id="next">
+    <div class="sec-head"><span class="no">10</span><h2>Next steps</h2></div>
+    <p class="sec-sub">In order. Storyboard v8 and isometric staging sheet v5 are current, three films are in hand, and the v3-briefed take has been QC'd — its defects are re-staged. Next is the re-brief. All of this now happens in the “KIKO USAGI CHU! — Project” side chat.</p>
+
+    <div class="steps">
+      <article class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Generate the 30s take from storyboard v8 + staging v5 <span class="badge lock">Next generation</span></h3>
+          <p>The staging problem is solved on paper: storyboard v8 and isometric staging sheet v5 replace sequential deployment with a mechanical, simultaneous Unlock / Unfold / Lock — wheels split in place, swing arms carry the shells, nothing floats or vanishes — stage the transform three-quarter per staging v5, keep the drone orbit before the ramp, and open three-quarter behind on the locked jacket back. Generate the next 30s take from those two sheets — and state the audio rule in the prompt: foley and sound effects only, no music, Chu may say “Chu!”.</p>
+          <div class="fixseq">
+            <div><span class="stage">BEAT 1</span><b>Unlock</b><span>Seams pop everywhere at once. Both wheels stay in place and crack open into half-shells while both legs rotate down on hip pivots, foot plates out. Legs present from frame one; no wheel vanishes.</span></div>
+            <div><span class="stage">BEAT 2</span><b>Unfold</b><span>All four limbs unfold together: visible swing arms carry the shells to shoulders and thighs, gauntlets and shin guards forming, nothing floating, no duplicated discs.</span></div>
+            <div><span class="stage">BEAT 3</span><b>Lock</b><span>Chest, gauntlets and shin guards clamp. Chu seated in the open cockpit, paws on sticks, grins: “Chu!” Suit complete and falling into the landing.</span></div>
+            <div><span class="stage">CAMERA</span><b>Orbit early, three-quarter late</b><span>Drone orbit in panels 1–4, before the ramp. Transform three-quarter (panels 7–9, per isometric staging v5); back never on screen mid-mechanism.</span></div>
+          </div>
+          <p>Same brief unblocks OP clip C07: isometric staging sheet v5 is its transformation reference, mechanical simultaneous beats. Audio on every generation: foley/SFX only, no music.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>QC the new take against v8 <span class="badge warn">When it lands</span></h3>
+          <p>Frame-QC in the project side chat, checking the exact defects v8 was drawn to kill: jacket back holds in the three-quarter opening (strap, patch, ears in a V), wheels split in place at Unlock and never vanish, legs present from Unlock with no pop-in and no floating torso, swing arms visibly carry the shells with no duplicated discs at any point, transform stays three-quarter per staging v5, Chu seated in the open cockpit — not merged into the chest — mech gauntlet thumbs up with Chu's paws on the sticks, cap/ears/scale sampled across the full 30s, and audio is foley/SFX only with no music.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Call the final frame <span class="badge ok">Quick decision</span></h3>
+          <p>The bike test's last frame has Chu slightly upright turning to camera after the stop — still seated, cap forwards. Accept it as a hero beat, or retake just the 7–10s drift stop. Everything before it passed QC clean.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Generate the opening clips <span class="badge ok">30s proven — format decided</span></h3>
+          <p>C03 already exists and the continuous 30s test held, so the nine prompts can join into three 30s acts — or still generate as 10s clips in any order. Suggested order stresses identity first, spectacle last:</p>
+          <ul>
+            <li><b>C04 cockpit close-up</b> — face and ear continuity under maximum scrutiny.</li>
+            <li><b>C01 garage + C02 canal run</b> — environment sheet joins the reference stack.</li>
+            <li><b>C06 underpass + C08 suit strides out</b> — either side of the transformation.</li>
+            <li><b>C05 the fleet</b> — needs a fleet design sheet first; <b>C09 title card</b> last, once the song is cut.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span><b class="foot-title">KIKO USAGI CHU!</b> — production hub · started 17 Dec 2026, updated 18 Dec 2026 · project home: “KIKO USAGI CHU! — Project” side chat</span>
+  <span class="mono">CAP FORWARDS · NO FIN · NOTHING FLOATS · WHEELS SPLIT IN PLACE · LEGS DEPLOY WITH EVERYTHING ELSE</span>
+</div></footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sheet viewer">
+  <div class="lb-bar">
+    <span class="title" id="lbTitle">Sheet</span>
+    <button type="button" id="lbPrev">← Prev</button>
+    <button type="button" id="lbNext">Next →</button>
+    <button type="button" id="lbClose">Close ✕</button>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <p class="lb-hint">TAP IMAGE TO ZOOM · ← → TO BROWSE · ESC TO CLOSE</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* sheet filter */
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  var sheets = Array.prototype.slice.call(document.querySelectorAll(".sheet"));
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      sheets.forEach(function(s){
+        s.hidden = !(f === "all" || s.getAttribute("data-group") === f);
+      });
+    });
+  });
+
+  /* lightbox */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbTitle = document.getElementById("lbTitle");
+  var lbStage = document.getElementById("lbStage");
+  var current = 0;
+
+  var zoomables = Array.prototype.slice.call(document.querySelectorAll(".zoomable"));
+  function visibleSheets(){ return sheets.filter(function(s){ return !s.hidden; }).concat(zoomables); }
+  function show(sheet){
+    var img = sheet.querySelector("img");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbTitle.textContent = sheet.getAttribute("data-title");
+    lbStage.classList.remove("zoomed");
+    lbStage.scrollTop = 0; lbStage.scrollLeft = 0;
+  }
+  function open(sheet){
+    current = visibleSheets().indexOf(sheet);
+    show(sheet);
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+  function close(){
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function step(dir){
+    var list = visibleSheets();
+    current = (current + dir + list.length) % list.length;
+    show(list[current]);
+  }
+  sheets.concat(zoomables).forEach(function(s){ s.addEventListener("click", function(){ open(s); }); });
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", function(){ step(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ step(1); });
+  lbImg.addEventListener("click", function(){ lbStage.classList.toggle("zoomed"); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) close(); });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") close();
+    if(e.key === "ArrowLeft") step(-1);
+    if(e.key === "ArrowRight") step(1);
+  });
+
+  /* video beats */
+  var video = document.getElementById("testVideo");
+  document.querySelectorAll("[data-seek]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      video.currentTime = parseFloat(btn.getAttribute("data-seek"));
+      video.scrollIntoView({behavior:"smooth", block:"center"});
+      var p = video.play();
+      if(p && p.catch) p.catch(function(){});
+    });
+  });
+
+  /* copy helpers */
+  function copyText(text, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+  var copyBtn = document.getElementById("copyPrompt");
+  copyBtn.addEventListener("click", function(){
+    copyText(document.getElementById("promptText").textContent.trim(), function(){
+      copyBtn.textContent = "Copied ✓";
+      setTimeout(function(){ copyBtn.textContent = "Copy prompt"; }, 2000);
+    });
+  });
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if(!el) return;
+      copyText(el.textContent.trim(), function(){
+        btn.textContent = "Copied ✓";
+        setTimeout(function(){ btn.textContent = "Copy prompt"; }, 2000);
+      });
+    });
+  });
+  var note = document.getElementById("copyNote");
+  document.querySelectorAll(".swatch").forEach(function(sw){
+    sw.addEventListener("click", function(){
+      var hex = sw.getAttribute("data-hex");
+      copyText(hex, function(){ note.textContent = hex + " copied to clipboard."; });
+    });
+  });
+  /* transformation stepper */
+  var tfStages = [
+    {img:"space-assets/2002ac6f42.jpg", alt:"Stage 1: Chu seated on the red wedge bike, disc wheels front and rear",
+     title:"Bakuso Keitai — Rampage Form", mech:"ORIGINAL BIKE — UNCHANGED, ORIGINAL SCALE",
+     body:"The bike as locked: angular red wedge, huge enclosed disc wheels, Chu seated low with paws on sticks and feet on plates. Everything the suit will be is already here — the transformation adds nothing.",
+     notes:["Leg rails + foot plates folded under the frame","Lower side panels → shin guards","Upper side panels → gauntlets","Disc shells → shoulders and thighs"]},
+    {img:"space-assets/73da1e0f82.jpg", alt:"Stage 2 Unlock, isometric: both disc wheels still in place cracking open into half-shells as both legs rotate down on hip pivots with foot plates",
+     title:"Unlock", mech:"EVERY SEAM POPS AT ONCE — WHEELS SPLIT IN PLACE, LEGS DEPLOY",
+     body:"Beat one of the mechanical staging, isometric. Seams pop everywhere at the same moment: both disc wheels stay exactly where they are and crack open into half-shells while both leg rails rotate down on visible hip pivots, foot plates out, and the arms begin to unfold. The wheels never vanish and the legs are present from the first frame — there is no later beat for them to pop into.",
+     notes:["Wheels split in place — never vanish","Legs rotate down on hip pivots, same beat","Isometric staging: whole mechanism reads together"]},
+    {img:"space-assets/95bfb3cdc0.jpg", alt:"Stage 3 Unfold, isometric: swing arms carry the disc shells as all four limbs unfold together",
+     title:"Unfold", mech:"ALL FOUR LIMBS OUT AT ONCE — NOTHING FLOATS",
+     body:"Beat two. All four limbs unfold together: visible two-link swing arms carry the front disc shells to the shoulders and the rear shells to the thighs, upper side panels becoming gauntlets, lower side panels becoming shin guards, wedge nose hinging up on its chest hinge — every part on a named swing arm, pivot or strut, routed clear of Chu's ears, nothing floating and no connections hidden.",
+     notes:["Swing arms carry every shell","No floating torso: legs and arms move together","Travel paths clear cap, ears and face"]},
+    {img:"space-assets/62acd28334.jpg", alt:"Stage 4: suit locked, Chu seated visible in the open chest cockpit, disc shoulder shields with emblem and 01",
+     title:"Lock — Buso Keitai, Armored Form", mech:"CHEST, GAUNTLETS + SHIN GUARDS CLAMP · SAME MASS OUT",
+     body:"Beat three. Disc halves lock as shoulder shields, wedge nose as chest plate, side panels as gauntlets and shin guards — and Chu grins in the open cockpit: “Chu!” Chu is exactly the same size, seated in the open chest with paws on the sticks — the machine got big so Chu didn't have to change.",
+     notes:["Emblem + 01 out on the shoulder shield","Face, cap and ears completely clear","Whole bike accounted for — nothing vanished"]}
+  ];
+  var tfIdx = 0, tfTimer = null;
+  var tfImg = document.getElementById("tfImg"), tfCount = document.getElementById("tfCount"),
+      tfTitle = document.getElementById("tfTitle"), tfMech = document.getElementById("tfMech"),
+      tfBody = document.getElementById("tfBody"), tfNotes = document.getElementById("tfNotes"),
+      tfPlay = document.getElementById("tfPlay");
+  var tfDots = document.querySelectorAll("[data-tf]");
+  tfStages.forEach(function(s){ var i = new Image(); i.src = s.img; });
+  function tfShow(n){
+    tfIdx = (n + tfStages.length) % tfStages.length;
+    var s = tfStages[tfIdx];
+    tfImg.src = s.img; tfImg.alt = s.alt;
+    tfCount.textContent = "STAGE " + (tfIdx + 1) + " / 4";
+    tfTitle.textContent = s.title; tfMech.textContent = s.mech; tfBody.textContent = s.body;
+    tfNotes.innerHTML = "";
+    s.notes.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; tfNotes.appendChild(li); });
+    tfDots.forEach(function(d, i){ d.setAttribute("aria-pressed", i === tfIdx ? "true" : "false"); });
+  }
+  function tfStop(){
+    if(tfTimer){ clearInterval(tfTimer); tfTimer = null; }
+    tfPlay.textContent = "▶ Play sequence";
+  }
+  tfPlay.addEventListener("click", function(){
+    if(tfTimer){ tfStop(); return; }
+    tfShow(0);
+    tfPlay.textContent = "❚❚ Pause";
+    tfTimer = setInterval(function(){
+      if(tfIdx >= tfStages.length - 1){ tfStop(); return; }
+      tfShow(tfIdx + 1);
+    }, 1700);
+  });
+  document.getElementById("tfPrev").addEventListener("click", function(){ tfStop(); tfShow(tfIdx - 1); });
+  document.getElementById("tfNext").addEventListener("click", function(){ tfStop(); tfShow(tfIdx + 1); });
+  tfDots.forEach(function(d){
+    d.addEventListener("click", function(){ tfStop(); tfShow(parseInt(d.getAttribute("data-tf"), 10)); });
+  });
+})();
+</script>
+</body>
+</html>

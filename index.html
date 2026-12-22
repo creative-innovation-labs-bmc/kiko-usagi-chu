@@ -686,29 +686,50 @@
   }
 
   .hero-side{right:30px;letter-spacing:.34em}
+
+/* UI tidy 2026-12-22: submenus, contents, legibility */
+:root{--cream-dim:#E6DCC6;--muted:#C4BCA3;--line:rgba(242,232,213,.34)}
+body{font-size:18px;line-height:1.65}
+p,li{max-width:78ch}
+.sec-sub{font-size:1.13rem;line-height:1.6;color:var(--cream-dim)}
+.sheet p,.loc p,.clip p,.rule p,.step p,.card p,.story-body p,.timeline li,.sb-panel span,.beat span,.excluded figcaption,.sb-history figcaption,.prompt-box pre,details.prompt blockquote,details.pb-example blockquote{font-size:1rem;line-height:1.6}
+.badge,.stat span,.name-cell span,.refstack span,.clip .refs,.sb-main .file,.film .file{font-size:.86rem}
+nav .wrap{overflow:visible;flex-wrap:wrap}
+nav details.menu{position:relative}
+nav details.menu>summary{list-style:none;cursor:pointer;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:1.05rem;font-weight:700;padding:10px 14px;color:var(--cream);border:1px solid transparent;border-radius:2px;min-height:2.75rem;display:flex;align-items:center;gap:6px}
+nav details.menu>summary::-webkit-details-marker{display:none}
+nav details.menu>summary::after{content:"▾";color:var(--amber);font-size:.85em}
+nav details.menu[open]>summary,nav details.menu>summary:hover{background:var(--cream);color:var(--ink)}
+nav .submenu{position:absolute;top:calc(100% + 3px);left:0;min-width:240px;background:#1F221F;border:1px solid var(--line2);border-top:3px solid var(--rust);padding:8px;z-index:60;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+nav .submenu a{display:flex!important;justify-content:space-between;padding:11px 12px;font-size:1.05rem;color:var(--cream)}
+.contents{background:var(--bg2);border-bottom:3px solid var(--cream);padding:34px 0 38px}
+.contents h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:6px}
+.contents .hint{color:var(--cream-dim);margin:0 0 20px;font-size:1.05rem}
+.contents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.contents-group{background:var(--panel);border:1px solid var(--line);padding:18px}
+.contents-group h3{font-size:1.5rem;color:var(--amber);margin-bottom:10px}
+.contents-group a{display:block;color:var(--cream);text-decoration:none;padding:8px 0;border-top:1px solid var(--line);font-weight:600}
+.contents-group a:hover{color:var(--pink);text-decoration:underline}
+.contents-group a span{display:block;font-weight:400;font-size:.92rem;color:var(--cream-dim)}
+.back-contents{display:inline-block;margin:28px 0 8px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--amber);text-decoration:none;border:1px solid var(--line2);padding:9px 14px}
+.back-contents:hover{background:var(--cream);color:var(--ink)}
+section{scroll-margin-top:76px}
+@media(max-width:900px){.contents-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+ body{font-size:17.5px}
+ nav .wrap{flex-wrap:wrap;padding:8px 18px}
+ nav .brand{flex:1 1 100%;display:block;font-size:1.15rem;margin:0 0 4px}
+ nav details.menu{flex:1 1 46%}
+ nav details.menu>summary{justify-content:space-between;border-color:var(--line);width:100%}
+ nav .submenu{position:static;min-width:0;box-shadow:none;margin-top:4px}
+ .contents-grid{grid-template-columns:1fr}
+ section{scroll-margin-top:150px}
+}
 </style>
 </head>
 <body>
 
-<nav aria-label="Production hub sections">
-  <div class="wrap">
-    <span class="brand">KIKO USAGI <em>CHU!</em></span>
-    <a href="#story">Story</a>
-    <a href="#world">World</a>
-    <a href="#opening">Opening</a>
-    <a href="#storyboard">Storyboard v9</a>
-    <a href="#transform">Transform</a>
-    <a href="#sheets">Sheets</a>
-    <a href="#video">Films</a>
-    <a href="#part2">Part 2</a>
-    <a href="#cast">Cast</a>
-    <a href="#soundtrack">Soundtrack</a>
-    <a href="#rules">Rules</a>
-    <a href="#make">Playbook</a>
-    <a href="#next">Next</a>
-    <span class="date">PRODUCTION PACK v1.1 · 20 DEC 2026</span>
-  </div>
-</nav>
+<nav aria-label="Production hub sections"><div class="wrap"><span class="brand">KIKO USAGI <em>CHU!</em></span><details class="menu"><summary>Show</summary><div class="submenu"><a href="#story">Story</a><a href="#world">World</a><a href="#cast">Cast</a></div></details><details class="menu"><summary>Opening</summary><div class="submenu"><a href="#opening">Opening plan</a><a href="#storyboard">Storyboard v9</a><a href="#part2">Part 2</a><a href="#soundtrack">Soundtrack</a></div></details><details class="menu"><summary>Production</summary><div class="submenu"><a href="#transform">Transform</a><a href="#sheets">Sheets</a><a href="#video">Films</a><a href="#rules">Rules</a></div></details><details class="menu"><summary>Make</summary><div class="submenu"><a href="#make">Playbook</a><a href="#next">Next steps</a><a href="#part2">Remake pack</a></div></details><span class="date">PRODUCTION PACK · 22 DEC 2026</span></div></nav>
 
 <header class="hero">
   <img src="space-assets/5d6aed12ab.jpg" srcset="space-assets/9e9587f25b.jpg 1280w, space-assets/5d6aed12ab.jpg 2048w" sizes="100vw" alt="Key art poster: Chu Bunny in a forwards rust-red cap and round glasses riding the angular red wedge bike with huge cream disc wheels, speed lines streaming past on a flat #373A36 ground" fetchpriority="high" />
@@ -728,6 +749,7 @@
   </div>
   <span class="hero-side" aria-hidden="true">THE BIKE BECOMES THE SUIT</span>
 </header>
+<div class="contents" id="contents"><div class="wrap"><h2>Contents</h2><p class="hint">Four groups. Pick one — every section links back here.</p><div class="contents-grid"><div class="contents-group"><h3>Show</h3><a href="#story">Story<span>Back story and timeline</span></a><a href="#world">World<span>Neo Tokyo locations</span></a><a href="#cast">Cast<span>All friends, locked heights</span></a></div><div class="contents-group"><h3>Opening</h3><a href="#opening">Opening plan<span>90-second opening plan</span></a><a href="#storyboard">Storyboard v9<span>Fooch bash, 12 panels</span></a><a href="#part2">Part 2<span>Locked board, prompt, pack download</span></a><a href="#soundtrack">Soundtrack<span>Suno direction, sub-60 edit</span></a></div><div class="contents-group"><h3>Production</h3><a href="#transform">Transform<span>Burst Wrap sequence</span></a><a href="#sheets">Sheets<span>Locked reference sheets</span></a><a href="#video">Films<span>Delivered film versions</span></a><a href="#rules">Rules<span>Hard design rules and palette</span></a></div><div class="contents-group"><h3>Make</h3><a href="#make">Playbook<span>Prompt playbook</span></a><a href="#next">Next steps<span>What happens next</span></a><a href="#part2">Remake pack<span>Locked board, prompt, pack download</span></a></div></div></div></div>
 
 <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track"><span>Henkei Gattai! Kiko Usagi! &#9733; Bakuso Keitai &mdash; Rampage Form &#9733; Buso Keitai &mdash; Armored Form &#9733; No fin &#9733; Nothing floats &#9733; Same mass out &#9733;&nbsp;</span><span>Henkei Gattai! Kiko Usagi! &#9733; Bakuso Keitai &mdash; Rampage Form &#9733; Buso Keitai &mdash; Armored Form &#9733; No fin &#9733; Nothing floats &#9733; Same mass out &#9733;&nbsp;</span></div></div></div>
 
@@ -2015,5 +2037,16 @@ Chu! Chu! Kiko Usagi Chu!</pre>
   });
 })();
 </script>
-</body>
+<script>
+document.querySelectorAll('main section, section[id]').forEach(function(sec){
+ if(sec.querySelector('.back-contents'))return;
+ var wrap=sec.querySelector('.wrap')||sec;
+ var a=document.createElement('a');a.className='back-contents';a.href='#contents';a.textContent='↑ Back to contents';wrap.appendChild(a);
+});
+document.querySelectorAll('nav details.menu').forEach(function(d){
+ d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('nav details.menu').forEach(function(o){if(o!==d)o.open=false})});
+ d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false})});
+});
+document.addEventListener('click',function(e){if(!e.target.closest('nav'))document.querySelectorAll('nav details.menu').forEach(function(d){d.open=false})});
+</script></body>
 </html>

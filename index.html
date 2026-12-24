@@ -725,31 +725,46 @@ section{scroll-margin-top:76px}
  .contents-grid{grid-template-columns:1fr}
  section{scroll-margin-top:150px}
 }
+
+  /* delivery modules + locations, 25 Dec 2026 */
+  .contain-img{width:100%;height:auto;object-fit:contain;aspect-ratio:auto}
+  .mod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+  .mod-card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px;min-width:0}
+  .mod-card .n{font-family:"IBM Plex Mono",monospace;color:var(--amber,#E8B34A);font-weight:600;font-size:.85rem}
+  .mod-card h3{margin:6px 0 8px;font-size:1.35rem;overflow-wrap:break-word}
+  .mod-card p{margin:0;color:var(--cream-dim);font-size:1rem;line-height:1.6}
+  .fig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+  .fig-grid figure{margin:0;min-width:0}
+  .fig-grid img{width:100%;height:auto;object-fit:contain;aspect-ratio:auto}
+  .fig-grid figcaption{font-size:.95rem;color:var(--cream-dim);margin-top:8px;line-height:1.55}
+  .fig-grid figcaption b{color:var(--cream)}
+  @media(max-width:900px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.mod-grid,.fig-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Production hub sections"><div class="wrap"><span class="brand">KIKO USAGI <em>CHU!</em></span><details class="menu"><summary>Show</summary><div class="submenu"><a href="#story">Story</a><a href="#world">World</a><a href="#cast">Cast</a></div></details><details class="menu"><summary>Opening</summary><div class="submenu"><a href="#opening">Opening plan</a><a href="#storyboard">Storyboard v9</a><a href="#part2">Part 2</a><a href="#soundtrack">Soundtrack</a></div></details><details class="menu"><summary>Production</summary><div class="submenu"><a href="#transform">Transform</a><a href="#sheets">Sheets</a><a href="#video">Films</a><a href="#rules">Rules</a></div></details><details class="menu"><summary>Make</summary><div class="submenu"><a href="#make">Playbook</a><a href="#next">Next steps</a><a href="#part2">Remake pack</a></div></details><span class="date">PRODUCTION PACK · 22 DEC 2026</span></div></nav>
+<nav aria-label="Production hub sections"><div class="wrap"><span class="brand">KIKO USAGI <em>CHU!</em></span><details class="menu"><summary>Show</summary><div class="submenu"><a href="#modules">Delivery Modules</a><a href="#story">Story</a><a href="#world">World</a><a href="#cast">Cast</a><a href="#locations">Locations</a></div></details><details class="menu"><summary>Opening</summary><div class="submenu"><a href="#opening">Opening plan</a><a href="#storyboard">Storyboard v9</a><a href="#part2">Part 2</a><a href="#soundtrack">Soundtrack</a></div></details><details class="menu"><summary>Production</summary><div class="submenu"><a href="#transform">Transformation Options</a><a href="#sheets">Sheets</a><a href="#video">Films</a><a href="#rules">Rules</a></div></details><details class="menu"><summary>Make</summary><div class="submenu"><a href="#make">Playbook</a><a href="#next">Next steps</a><a href="#part2">Remake pack</a></div></details><span class="date">PRODUCTION PACK · 25 DEC 2026</span></div></nav>
 
 <header class="hero">
   <img src="space-assets/5d6aed12ab.jpg" srcset="space-assets/9e9587f25b.jpg 1280w, space-assets/5d6aed12ab.jpg 2048w" sizes="100vw" alt="Key art poster: Chu Bunny in a forwards rust-red cap and round glasses riding the angular red wedge bike with huge cream disc wheels, speed lines streaming past on a flat #373A36 ground" fetchpriority="high" />
   <div class="shade"></div>
   <div class="wrap hero-content">
-    <span class="status-line"><span class="dot"></span> STORYBOARD V9 LATEST &middot; FOOCH BASH &middot; ISOMETRIC MECHANICAL TRANSFORM &middot; 3 FILM VERSIONS IN HAND</span>
-    <p class="hero-kicker">Neo Tokyo 1999 &mdash; 90s anime mecha production hub</p>
+    <span class="status-line"><span class="dot"></span> DELIVERY MODULES FINAL LINEUP &middot; 8 MODULES &middot; SWAP PER JOB &middot; UPDATED 25 DEC 2026</span>
+    <p class="hero-kicker">Neo Tokyo 1999: 90s anime delivery production hub</p>
     <h1><span>KIKO</span><span class="outline">USAGI</span><span class="chu-line">CHU!</span></h1>
     <p class="pron"><b>&ldquo;Armored Rabbit Chu!&rdquo;</b><span>kee-koh oo-sah-gee choo</span></p>
-    <p class="lede">The whole bike becomes the suit. Back story, environment, the 90-second opening plan, Fooch&rsquo;s bashed storyboard v9 and its long dramatic 30s take, every film version so far, the transformation sequence and the locked reference sheets.</p>
+    <p class="lede">One locked bike, eight delivery modules, swapped per job at Ponta&rsquo;s post office. The bike stays just a bike. The module system is the main direction now: final lineup, cast, locations, and the explored transformation options kept as history.</p>
     <div class="cta">
-      <a class="btn primary" href="#storyboard">Storyboard v9 &mdash; Fooch bash</a>
+      <a class="btn primary" href="#modules">Delivery Modules: Final Lineup</a>
       <a class="btn" href="#video">&#9654; Watch the films</a>
-      <a class="btn" href="#transform">Play the transformation</a>
+      <a class="btn" href="#locations">Locations</a>
     </div>
     <div class="hero-meta"><span>TYPE-01 &ldquo;MOCHIZUKI&rdquo;</span><span>1280&times;720 &middot; 24FPS</span><span>FLAT CEL &middot; CLEAN INK</span><span>CAP FORWARDS, ALWAYS</span></div>
   </div>
-  <span class="hero-side" aria-hidden="true">THE BIKE BECOMES THE SUIT</span>
+  <span class="hero-side" aria-hidden="true">SWAP THE MODULE, KEEP THE BIKE</span>
 </header>
-<div class="contents" id="contents"><div class="wrap"><h2>Contents</h2><p class="hint">Four groups. Pick one — every section links back here.</p><div class="contents-grid"><div class="contents-group"><h3>Show</h3><a href="#story">Story<span>Back story and timeline</span></a><a href="#world">World<span>Neo Tokyo locations</span></a><a href="#cast">Cast<span>All friends, locked heights</span></a></div><div class="contents-group"><h3>Opening</h3><a href="#opening">Opening plan<span>90-second opening plan</span></a><a href="#storyboard">Storyboard v9<span>Fooch bash, 12 panels</span></a><a href="#part2">Part 2<span>Locked board, prompt, pack download</span></a><a href="#soundtrack">Soundtrack<span>Suno direction, sub-60 edit</span></a></div><div class="contents-group"><h3>Production</h3><a href="#transform">Transform<span>Burst Wrap sequence</span></a><a href="#sheets">Sheets<span>Locked reference sheets</span></a><a href="#video">Films<span>Delivered film versions</span></a><a href="#rules">Rules<span>Hard design rules and palette</span></a></div><div class="contents-group"><h3>Make</h3><a href="#make">Playbook<span>Prompt playbook</span></a><a href="#next">Next steps<span>What happens next</span></a><a href="#part2">Remake pack<span>Locked board, prompt, pack download</span></a></div></div></div></div>
+<div class="contents" id="contents"><div class="wrap"><h2>Contents</h2><p class="hint">Four groups. Pick one — every section links back here.</p><div class="contents-grid"><div class="contents-group"><h3>Show</h3><a href="#modules">Delivery Modules<span>Final lineup of 8, main direction</span></a><a href="#story">Story<span>Back story and timeline</span></a><a href="#world">World<span>Neo Tokyo locations</span></a><a href="#cast">Cast<span>All friends, locked heights</span></a><a href="#locations">Locations<span>Post office, canal, market, workshop</span></a></div><div class="contents-group"><h3>Opening</h3><a href="#opening">Opening plan<span>90-second opening plan</span></a><a href="#storyboard">Storyboard v9<span>Fooch bash, 12 panels</span></a><a href="#part2">Part 2<span>Locked board, prompt, pack download</span></a><a href="#soundtrack">Soundtrack<span>Suno direction, sub-60 edit</span></a></div><div class="contents-group"><h3>Production</h3><a href="#transform">Transformation Options<span>Explored and superseded, history only</span></a><a href="#sheets">Sheets<span>Locked reference sheets</span></a><a href="#video">Films<span>Delivered film versions</span></a><a href="#rules">Rules<span>Hard design rules and palette</span></a></div><div class="contents-group"><h3>Make</h3><a href="#make">Playbook<span>Prompt playbook</span></a><a href="#next">Next steps<span>What happens next</span></a><a href="#part2">Remake pack<span>v4 modules pack download</span></a></div></div></div></div>
 
 <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track"><span>Henkei Gattai! Kiko Usagi! &#9733; Bakuso Keitai &mdash; Rampage Form &#9733; Buso Keitai &mdash; Armored Form &#9733; No fin &#9733; Nothing floats &#9733; Same mass out &#9733;&nbsp;</span><span>Henkei Gattai! Kiko Usagi! &#9733; Bakuso Keitai &mdash; Rampage Form &#9733; Buso Keitai &mdash; Armored Form &#9733; No fin &#9733; Nothing floats &#9733; Same mass out &#9733;&nbsp;</span></div></div></div>
 
@@ -768,6 +783,33 @@ section{scroll-margin-top:76px}
 </div></div>
 
 <main class="wrap">
+
+
+  <!-- DELIVERY MODULES: MAIN DIRECTION -->
+  <section id="modules">
+    <div class="sec-head"><span class="no">MAIN</span><h2>Delivery Modules: Final Lineup</h2><span class="badge lock">Main direction, 25 Dec 2026</span><span class="badge ok">8 modules, swap per job</span></div>
+    <p class="sec-sub">One locked bike. A rear spine dock. Eight modules swapped per job at Ponta&rsquo;s post office. The bike no longer transforms in the main direction: it stays just a bike, and the right module makes it right for the job. Tap the sheet to view it full-size.</p>
+    <button type="button" class="sb-main zoomable" data-title="Delivery Modules Final Lineup: 8 modules">
+      <img class="contain-img" src="assets/delivery-modules-final-lineup-8.jpg" alt="Chu Bunny Delivery Modules Final Lineup sheet: 1 Huge Trailer, 2 Sidecar, 3 Parcel Tower, 4 Giant Cargo, 5 Panniers, 6 Ramen Warmer, 7 Mini Top Pod, 8 Rear Crate, all on the same red wedge bike" loading="eager">
+    </button>
+    <div class="mod-grid">
+      <article class="mod-card"><span class="n">MODULE 1</span><h3>Huge Trailer</h3><p>The big haul. A caged trailer stacked with parcels for market runs and whole-street drops.</p></article>
+      <article class="mod-card"><span class="n">MODULE 2</span><h3>Sidecar</h3><p>A passenger pod, or fragile cargo that must ride upright and visible beside Chu.</p></article>
+      <article class="mod-card"><span class="n">MODULE 3</span><h3>Parcel Tower</h3><p>Many small parcels stacked tall and strapped down for a full round of drops.</p></article>
+      <article class="mod-card"><span class="n">MODULE 4</span><h3>Giant Cargo</h3><p>One oversized box, carried whole. Long items strap on top.</p></article>
+      <article class="mod-card"><span class="n">MODULE 5</span><h3>Panniers</h3><p>Everyday balanced load, low on both sides, for narrow canal lanes.</p></article>
+      <article class="mod-card"><span class="n">MODULE 6</span><h3>Ramen Warmer</h3><p>Hot food stays hot and level. Steam out the top, dinner on time.</p></article>
+      <article class="mod-card"><span class="n">MODULE 7</span><h3>Mini Top Pod</h3><p>One small urgent parcel. The lightest setup, for the fastest run.</p></article>
+      <article class="mod-card"><span class="n">MODULE 8</span><h3>Rear Crate</h3><p>An open crate for odd shapes and quick loads: groceries, tools, market finds.</p></article>
+    </div>
+    <h3>Explored options behind the lineup</h3>
+    <p class="sec-sub">These sheets are the options the final eight were picked from. They are reference history, not extra modules. From the small additions, only the Mini Top Pod and the Rear Crate were selected.</p>
+    <div class="fig-grid">
+      <figure><img src="assets/huge-modules-abcd.jpg" alt="Huge modules explored options sheet, options A to D" loading="lazy"><figcaption><b>Huge modules, explored options.</b> The big end of the range that led to the trailer, sidecar, tower and giant cargo in the final lineup.</figcaption></figure>
+      <figure><img src="assets/small-additions-1-5.jpg" alt="Small additions explored options sheet, options 1 to 5" loading="lazy"><figcaption><b>Small additions 1 to 5, explored options.</b> Not selected as shown. The final small modules are the Mini Top Pod and Rear Crate only.</figcaption></figure>
+      <figure><img src="assets/small-additions-6-10.jpg" alt="Small additions explored options sheet, options 6 to 10" loading="lazy"><figcaption><b>Small additions 6 to 10, explored options.</b> Only the Mini Top Pod and the Rear Crate made the final lineup of eight.</figcaption></figure>
+    </div>
+  </section>
 
   <!-- STORY -->
   <section id="story">
@@ -1010,7 +1052,8 @@ section{scroll-margin-top:76px}
 
   <!-- TRANSFORM -->
   <section id="transform">
-    <div class="sec-head"><span class="no">05</span><h2>Transformation sequence</h2></div>
+    <div class="sec-head"><span class="no">05</span><h2>Transformation Options</h2><span class="badge warn">Explored and superseded</span><span class="badge">History only, not main</span></div>
+    <p class="sec-sub"><b>Explored and superseded.</b> Every transformation idea lives in this one section so the history is kept in one place. None of it is the current direction: the bike no longer transforms in the main direction, and the delivery module system above is the main system now. Hover, road-to-hover staging, the isometric staging sequence and the Burst Wrap are all history here.</p>
     <p class="sec-sub">The sequence, re-staged as a mechanism: <b>everything deploys at once, and every part is carried there.</b> Every suit part is visible folded on the bike before activation — leg rails and foot plates under the frame, lower side panels become shin guards, upper side panels become gauntlets, rear disc shells wrap the thighs, front disc shells become the shoulders. Three beats only: <b>Unlock → Unfold → Lock</b>, staged isometric (staging sheet v5) so swing arms, hip pivots, leg rails and foot plates all read together. The wheels split in place — they never vanish — and the legs are present from frame one; they never pop in late. Press play, or step through it stage by stage. The call, mid-air off the ramp: <b>“Henkei Gattai! Kiko Usagi!”</b> — “Transform and combine!”</p>
 
     <div class="tf-shell">
@@ -1046,6 +1089,12 @@ section{scroll-margin-top:76px}
       <span class="meta"><b>Staging sheet v5 isometric — tap to zoom.</b> The current transformation reference: <b>1 Bike → 2 Unlock → 3 Unfold → 4 Lock</b>, one isometric camera throughout, on exact #373A36. Mechanical and simultaneous — at Unlock both wheels are still there, splitting in place, while the legs rotate down in the same beat; swing arms, hip pivots, leg rails and foot plates are labelled and visible, so nothing floats, vanishes or hides behind the body. This sheet supersedes staging v2 and the old five-panel strip as the animation reference for clip C07 and the storyboard v9 take.
       <span class="file" style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--muted);display:block;margin-top:6px;word-break:break-all">chu-bunny-transform-staging-v5-isometric-373A36.png · 2048×1152 · exact #373A36</span></span>
     </button>
+
+    <div class="fig-grid">
+      <figure><img src="assets/hover-options-abcd.jpg" alt="Hover options explored sheet, options A to D" loading="lazy"><figcaption><b>Hover options A to D, explored.</b> Superseded. The bike stays on its wheels in the main direction.</figcaption></figure>
+      <figure><img src="assets/road-to-hover-staging-v5.jpg" alt="Road to hover staging v5 sheet" loading="lazy"><figcaption><b>Road to hover staging v5, explored.</b> Superseded staging, kept as history.</figcaption></figure>
+      <figure><img src="assets/part2-burst-wrap.jpg" alt="Burst Wrap transformation sheet: bike bursts into chunks, spirals around Chu, locks, lands" loading="lazy"><figcaption><b>Burst Wrap, explored.</b> Superseded. Not the current locked direction.</figcaption></figure>
+    </div>
   </section>
 
   <!-- SHEETS -->
@@ -1335,14 +1384,14 @@ section{scroll-margin-top:76px}
 
   <!-- PART 2 -->
   <section id="part2">
-    <div class="sec-head"><span class="no">P2</span><h2>Part 2 — Delivery to Ume (locked v2)</h2><span class="badge lock">Locked 20 Dec 2026</span><span class="badge ok">12 panels · 30s · no dialogue</span></div>
-    <p class="sec-sub">New Panel 1 matches Part 1&rsquo;s last shot — behind-follow up the wet ramp — then launch and Burst Wrap transform at full speed, no slow motion, somersault lock and superhero landing. Panels 6–7 are one continuous shot: Chu runs to camera and skids to a stop on the same background, small parcel out. Panel 8 side two-shot, Ume left of frame looking screen right, Chu/mech right. Silent watch-tap and apology, a small stomach rumble, Ume softens and beckons him in, then a hard cut — no fade — to ramen and a crane-up pull-out. NO spoken dialogue, no voices: looks, gestures and foley tell the story. Foley and sound effects only — no music, Fooch adds his own.</p>
+    <div class="sec-head"><span class="no">P2</span><h2>Part 2: Delivery to Ume (v2 board)</h2><span class="badge warn">History, will be reworked</span><span class="badge">Board locked 20 Dec 2026</span><span class="badge ok">12 panels · 30s · no dialogue</span></div>
+    <p class="sec-sub"><b>History note, 25 Dec 2026:</b> this board and its Burst Wrap transform are kept as history and will be reworked for the delivery module system. Burst Wrap is not the current locked direction. Original board notes follow. New Panel 1 matches Part 1&rsquo;s last shot — behind-follow up the wet ramp — then launch and Burst Wrap transform at full speed, no slow motion, somersault lock and superhero landing. Panels 6–7 are one continuous shot: Chu runs to camera and skids to a stop on the same background, small parcel out. Panel 8 side two-shot, Ume left of frame looking screen right, Chu/mech right. Silent watch-tap and apology, a small stomach rumble, Ume softens and beckons him in, then a hard cut — no fade — to ramen and a crane-up pull-out. NO spoken dialogue, no voices: looks, gestures and foley tell the story. Foley and sound effects only — no music, Fooch adds his own.</p>
     <button type="button" class="sb-main zoomable" data-title="Part 2 locked v2 12-panel storyboard — delivery to Ume, no dialogue">
       <img src="assets/part2-storyboard-v2.jpg" alt="Part 2 locked v2 12-panel storyboard: ramp continuity, launch, Burst Wrap transform, somersault lock, superhero landing, continuous run into small parcel, side two-shot with Ume, silent watch tap, Chu apologizes, Ume beckons, hard cut to ramen crane pull-out" loading="lazy">
     </button>
     <div class="sheet-grid">
       <figure><img src="assets/part2-ramp-continuity.jpg" alt="Part 1 last-shot ramp frame: Chu from behind riding up the wet elevated ramp" loading="lazy" style="width:100%"><figcaption>Panel 1 continuity — Part 1 last shot, behind-follow up the ramp</figcaption></figure>
-      <figure><img src="assets/part2-burst-wrap.jpg" alt="Burst Wrap transformation sheet: bike bursts into chunks, spirals around Chu, locks, lands" loading="lazy" style="width:100%"><figcaption>Burst Wrap transform — full speed, no slow motion</figcaption></figure>
+      <figure><img src="assets/part2-burst-wrap.jpg" alt="Burst Wrap transformation sheet: bike bursts into chunks, spirals around Chu, locks, lands" loading="lazy" style="width:100%"><figcaption>Burst Wrap transform, history only: superseded, not current direction</figcaption></figure>
       <figure><img src="assets/part2-ume.jpg" alt="Ume character sheet: tiny human elderly woman, silver bun, red hairpin, spectacles, indigo apron, cane, wristwatch" loading="lazy" style="width:100%"><figcaption>Ume — human, about Chu&rsquo;s height</figcaption></figure>
       <figure><img src="assets/part2-house.jpg" alt="Ume house location sheet: tiny wooden house under expressway by canal at dusk" loading="lazy" style="width:100%"><figcaption>Ume&rsquo;s house — canal alley under the expressway</figcaption></figure>
     </div>
@@ -1355,7 +1404,7 @@ section{scroll-margin-top:76px}
     </div>
     <h3>Transfer instructions — generate Part 2 in another Muse account</h3>
     <ol>
-      <li><b>Download the remake pack:</b> <a href="https://github.com/creative-innovation-labs-bmc/kiko-usagi-chu/releases/download/pack-v3-cast/kiko-usagi-chu-remake-pack-v3-cast-2026-12-21.zip">kiko-usagi-chu-remake-pack-v3-cast-2026-12-21.zip</a> (permanent GitHub Release link). Unzip it.</li>
+      <li><b>Download the remake pack:</b> <a href="https://github.com/creative-innovation-labs-bmc/kiko-usagi-chu/releases/download/pack-v4-modules/kiko-usagi-chu-remake-pack-v4-modules-2026-12-25.zip">kiko-usagi-chu-remake-pack-v4-modules-2026-12-25.zip</a> (permanent GitHub Release link). Unzip it.</li>
       <li><b>Upload reference images in this exact order:</b> 1) chu-bunny-part2-storyboard-v2-12panel-373A36.png, 2) chu-bunny-part1-ramp-continuity-frame.png, 3) chu-bunny-transform-fast-ac-burst-wrap-373A36.png, 4) chu-bunny-character-turnaround-373A36.png, 5) chu-bunny-bike-turnaround-373A36.png, 6) chu-bunny-mecha-suit-turnaround-373A36.png, 7) chu-bunny-ume-character-sheet-373A36.png, 8) chu-bunny-grandma-house-location-sheet-373A36.png.</li>
       <li><b>Paste the prompt below exactly</b> (also in docs/PART2-VIDEO-PROMPT.md in the pack).</li>
       <li><b>Generate 30 seconds, 16:9.</b> QC faces, screen direction (Ume left looking right, Chu right), small parcel at a consistent size, no duplicate Chu/discs/hands.</li>
@@ -1378,15 +1427,35 @@ Audio: foley and sound effects only, NO music, no score, no music bed. NO dialog
   <!-- CAST -->
   <section id="cast">
     <div class="sec-head"><span class="no">CAST</span><h2>The cast — all friends, locked</h2><span class="badge lock">Locked 20 Dec 2026</span><span class="badge ok">Heights v2 + 4 sheets</span></div>
-    <p class="sec-sub">No rival: the conflict is the clock, the weather and the city. Locked heights — Mugi 56 cm, Kuro 68 cm (wingspan 132 cm), Ponta 76 cm, Chu 82 cm body / ears to 118 cm, Ume 88 cm head / bun to 100 cm. Sheets are production-ready references for the 90s OP expansion clips.</p>
+    <p class="sec-sub">Chu leads, with Kuro, Ponta, Mugi and Ume. All friends, no rival: the conflict is the clock, the weather and the city. Locked heights — Mugi 56 cm, Kuro 68 cm (wingspan 132 cm), Ponta 76 cm, Chu 82 cm body / ears to 118 cm, Ume 88 cm head / bun to 100 cm. Sheets are production-ready references for the 90s OP expansion clips.</p>
     <button type="button" class="sb-main zoomable" data-title="Cast height lineup v2 — locked">
       <img src="assets/cast-heights-v2.jpg" alt="Cast height lineup v2 locked: Mugi kitten, Kuro crow, Ponta tanuki, Chu Bunny and Ume with centimetre heights" loading="lazy">
     </button>
     <div class="sheet-grid">
+      <figure><img class="contain-img" src="space-assets/cafe82dbc3.jpg" alt="Chu Bunny character turnaround sheet: cute cream bunny, rust-red cap forwards, round glasses" loading="lazy"><figcaption>Chu: cute bunny courier, cap always forwards, 82 cm body / ears to 118 cm</figcaption></figure>
       <figure><img src="assets/cast-kuro.jpg" alt="Kuro crow friend and scout character turnaround sheet" loading="lazy" style="width:100%"><figcaption>Kuro — crow friend / scout, 68 cm, wingspan 132 cm</figcaption></figure>
       <figure><img src="assets/cast-ponta.jpg" alt="Ponta tanuki postmaster dispatcher character turnaround sheet" loading="lazy" style="width:100%"><figcaption>Ponta — tanuki postmaster dispatcher, 76 cm</figcaption></figure>
       <figure><img src="assets/cast-mugi.jpg" alt="Mugi kitten mechanic character turnaround sheet" loading="lazy" style="width:100%"><figcaption>Mugi — kitten mechanic, 56 cm</figcaption></figure>
       <figure><img src="assets/cast-ume.jpg" alt="Ume character sheet: tiny human elderly woman, silver bun, red hairpin, spectacles, indigo apron, cane left hand, watch right wrist" loading="lazy" style="width:100%"><figcaption>Ume — tiny human grandma, 88 cm head / bun 100 cm</figcaption></figure>
+    </div>
+  </section>
+
+
+  <!-- LOCATIONS -->
+  <section id="locations">
+    <div class="sec-head"><span class="no">LOC</span><h2>Locations</h2><span class="badge lock">Locked set, 25 Dec 2026</span></div>
+    <p class="sec-sub">Four places carry the delivery rounds. Modules are swapped at Ponta&rsquo;s post office, rounds run through Market Street and the canal, and Mugi&rsquo;s workshop keeps the one locked bike rolling. Tap a sheet to view it full-size.</p>
+    <button type="button" class="sb-main zoomable" data-title="Locations: Ponta Post Office, Canal and Ume House, Market Street, Mugi Workshop">
+      <img class="contain-img" src="assets/locations-sheet.jpg" alt="Locations sheet: 1 Ponta Post Office, 2 Canal and Ume House, 3 Market Street, 4 Mugi Workshop" loading="lazy">
+    </button>
+    <div class="mod-grid">
+      <article class="mod-card"><span class="n">LOCATION 1</span><h3>Ponta Post Office</h3><p>Home base for every round. Ponta dispatches the jobs and the module swap happens here.</p></article>
+      <article class="mod-card"><span class="n">LOCATION 2</span><h3>Canal and Ume House</h3><p>Ume&rsquo;s tiny house under the expressway by the canal. The quiet end of the round.</p></article>
+      <article class="mod-card"><span class="n">LOCATION 3</span><h3>Market Street</h3><p>Stalls, lanterns and narrow lanes. Panniers and the Rear Crate earn their keep here.</p></article>
+      <article class="mod-card"><span class="n">LOCATION 4</span><h3>Mugi Workshop</h3><p>Mugi keeps the bike and every module serviced, with spare disc wheels on the wall.</p></article>
+    </div>
+    <div class="fig-grid">
+      <figure><img src="assets/part2-house.jpg" alt="Ume house location sheet: tiny wooden house under the expressway by the canal at dusk" loading="lazy"><figcaption><b>Ume house location sheet.</b> Canal alley under the expressway, kept with the locations set.</figcaption></figure>
     </div>
   </section>
 
@@ -1712,11 +1781,18 @@ HARD NEGATIVES: cap never backwards or lifting off; no fin or upright plates any
   <!-- NEXT -->
   <section id="next">
     <div class="sec-head"><span class="no">10</span><h2>Next steps</h2></div>
-    <p class="sec-sub">In order. Storyboard v9 (Fooch bash) and isometric staging sheet v5 are current, three films are in hand, and the v3-briefed take has been QC'd — its defects are re-staged. Next is the re-brief. All of this now happens in the “KIKO USAGI CHU! — Project” side chat.</p>
+    <p class="sec-sub">In order. The delivery module system is the main direction from 25 Dec 2026. Next is the video redo with the module system, the cast and the locations. The older steps below are history from the transformation direction.</p>
 
     <div class="steps">
       <article class="step">
         <div class="num">1</div>
+        <div>
+          <h3>Redo the video with the delivery module system <span class="badge lock">Next, after this update</span></h3>
+          <p>New video direction: one locked bike, rear spine dock, modules swapped per job at Ponta&rsquo;s post office. Use the final lineup of eight, the locked cast (Chu, Kuro, Ponta, Mugi, Ume) and the four locations. No transformation in the main cut. Storyboard first, lock it, then generate. Foley and sound effects only, no music.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="num">3</div>
         <div>
           <h3>Generate the 30s take from storyboard v9 (Fooch bash) + staging v5 <span class="badge lock">Next generation</span></h3>
           <p>Fooch&rsquo;s bashed board is now the featured storyboard. It sets shot order, timing and camera; isometric staging sheet v5 stays the mechanical authority and <b>overrides the board&rsquo;s sequential transform panels</b> — mechanical, simultaneous Unlock / Unfold / Lock, both wheels split in place together, both legs deploy in the same beat, swing arms carry the shells, nothing floats or vanishes. Reference order: <b>1) storyboard v9, 2) staging v5, 3) cockpit scale lock, 4) character turnaround, 5) bike turnaround, 6) suit turnaround</b>. Audio rule stated in the prompt: foley and sound effects only, no music/score/sting, Chu says &ldquo;Chu!&rdquo; once at the end.</p>
@@ -1748,7 +1824,7 @@ HARD NEGATIVES: cap never backwards or lifting off; no fin or upright plates any
       </article>
 
       <article class="step">
-        <div class="num">2</div>
+        <div class="num">4</div>
         <div>
           <h3>QC the new take against v9 <span class="badge warn">When it lands</span></h3>
           <p>Frame-QC in the project side chat, checking the exact defects v9 + staging v5 are briefed to kill: jacket back holds in the three-quarter opening (strap, patch, ears in a V), wheels split in place at Unlock and never vanish, legs present from Unlock with no pop-in and no floating torso, swing arms visibly carry the shells with no duplicated discs at any point, staging v5 mechanics held over the board&rsquo;s sequential panels, Chu seated in the open cockpit — not merged into the chest — mech gauntlet thumbs up with Chu's paws on the sticks, cap/ears/scale sampled across the full 30s, and audio is foley/SFX only with no music.</p>
@@ -1756,7 +1832,7 @@ HARD NEGATIVES: cap never backwards or lifting off; no fin or upright plates any
       </article>
 
       <article class="step">
-        <div class="num">3</div>
+        <div class="num">5</div>
         <div>
           <h3>Call the final frame <span class="badge ok">Quick decision</span></h3>
           <p>The bike test's last frame has Chu slightly upright turning to camera after the stop — still seated, cap forwards. Accept it as a hero beat, or retake just the 7–10s drift stop. Everything before it passed QC clean.</p>
@@ -1764,7 +1840,7 @@ HARD NEGATIVES: cap never backwards or lifting off; no fin or upright plates any
       </article>
 
       <article class="step">
-        <div class="num">4</div>
+        <div class="num">6</div>
         <div>
           <h3>Generate the opening clips <span class="badge ok">30s proven — format decided</span></h3>
           <p>C03 already exists and the continuous 30s test held, so the nine prompts can join into three 30s acts — or still generate as 10s clips in any order. Suggested order stresses identity first, spectacle last:</p>
@@ -1853,8 +1929,8 @@ Chu! Chu! Kiko Usagi Chu!</pre>
 </main>
 
 <footer><div class="wrap">
-  <span><b class="foot-title">KIKO USAGI CHU!</b> — production hub · started 17 Dec 2026, updated 20 Dec 2026 · project home: “KIKO USAGI CHU! — Project” side chat</span>
-  <span class="mono">CAP FORWARDS · NO FIN · NOTHING FLOATS · WHEELS SPLIT IN PLACE · LEGS DEPLOY WITH EVERYTHING ELSE</span>
+  <span><b class="foot-title">KIKO USAGI CHU!</b> — production hub · started 17 Dec 2026, updated 25 Dec 2026 · project home: “KIKO USAGI CHU! — Project” side chat</span>
+  <span class="mono">CAP FORWARDS · ONE LOCKED BIKE · 8 MODULES · SWAP PER JOB AT PONTA&rsquo;S</span>
 </div></footer>
 
 <!-- lightbox -->

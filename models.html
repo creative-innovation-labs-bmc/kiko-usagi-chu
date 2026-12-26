@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>KIKO USAGI CHU! — 3D Models · Game Ready GLB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#373A36; --bg2:#2E312D; --panel:#3E423C;
+    --line:rgba(242,232,213,.22); --line2:rgba(242,232,213,.4);
+    --cream:#F2E8D5; --cream-dim:#CFC6B2; --muted:#A9A491;
+    --rust:#C8432B; --rust-bright:#E86A4A; --pink:#F2A9A0; --ink:#1B1B1F; --ok:#9BC49A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:"Barlow",system-ui,sans-serif;font-size:16.5px;line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;margin:0}
+  nav{position:sticky;top:0;z-index:40;background:rgba(46,49,45,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:6px;padding-top:8px;padding-bottom:8px}
+  nav .brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin-right:10px}
+  nav .brand em{font-style:normal;color:var(--rust-bright)}
+  nav a{color:var(--cream-dim);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 13px;border-radius:999px;border:1px solid transparent}
+  nav a:hover{color:var(--cream);border-color:var(--line2)}
+  nav .date{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted)}
+  header{padding:34px 0 18px}
+  header h1{font-size:clamp(2.4rem,6vw,4rem)}
+  header h1 span{color:var(--rust-bright)}
+  header p{max-width:720px;color:var(--cream-dim);margin:10px 0 0}
+  .viewer-shell{border:1px solid var(--line2);background:var(--bg2);border-radius:14px;overflow:hidden}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+  .toolbar button{font:inherit;font-weight:700;cursor:pointer;min-height:2.6rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--cream)}
+  .toolbar button[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:#FFF4E6}
+  .toolbar .spacer{flex:1}
+  .status{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+  #stage{position:relative;height:min(72vh,640px);min-height:380px;background:radial-gradient(120% 90% at 50% 20%,#454A43 0%,#2E312D 70%)}
+  #stage canvas{display:block;width:100%;height:100%;touch-action:none}
+  .loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-family:"IBM Plex Mono",monospace;color:var(--cream-dim)}
+  .hint{padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 44px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#373A36}
+  .card .body{padding:18px}
+  .card h2{font-size:1.9rem}
+  .card p{color:var(--cream-dim);margin:8px 0}
+  .spec{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);margin:10px 0 16px}
+  .downloads{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;border:1px solid var(--line2);color:var(--cream);background:rgba(27,27,31,.45);min-height:2.75rem}
+  .btn.primary{background:var(--rust);border-color:var(--rust);color:#FFF4E6}
+  .btn:hover{filter:brightness(1.12)}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.92rem}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}nav .date{display:none}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<nav aria-label="Production hub">
+  <div class="wrap">
+    <span class="brand">KIKO USAGI <em>CHU!</em></span>
+    <a href="index.html">Production Hub</a>
+    <a href="index.html#modules">Delivery Modules</a>
+    <a href="models.html" aria-current="page">3D Models</a>
+    <span class="date">GAME READY · 26 DEC 2026</span>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>3D Models <span>Game Ready</span></h1>
+    <p>Chu Bunny and the bike as real-time 3D assets. PBR maps at 4K on both, and Chu carries a 65-joint Mixamo skeleton with skin weights, ready for animation retargeting. Orbit the viewer, then download the GLB or FBX.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="viewer-shell" aria-label="three.js model viewer">
+    <div class="toolbar">
+      <button type="button" data-view="both" aria-pressed="true">Chu + Bike</button>
+      <button type="button" data-view="bike" aria-pressed="false">Bike</button>
+      <button type="button" data-view="chu" aria-pressed="false">Chu Bunny</button>
+      <span class="spacer"></span>
+      <button type="button" id="skeletonBtn" aria-pressed="false">Skeleton</button>
+      <button type="button" id="spinBtn" aria-pressed="true">Auto-rotate</button>
+      <span class="status" id="status">Loading models…</span>
+    </div>
+    <div id="stage"><div class="loading" id="loading">Loading game-ready GLBs…<br>Chu 13.6 MB · Bike 18.9 MB</div></div>
+    <div class="hint">Drag to orbit · Scroll or pinch to zoom · Right-drag to pan. Skeleton view shows Chu's Mixamo bones.</div>
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <img src="models/chu-bunny-rigged-pbr-preview.png" alt="Chu Bunny 3D model preview: beige rabbit, red cap forwards, round glasses, cream jacket">
+      <div class="body">
+        <h2>Chu Bunny — Rigged PBR</h2>
+        <p>Beige rabbit, red cap always forwards, round black glasses, cream jacket over black shirt, orange crossbody strap.</p>
+        <div class="spec">GLB 13.6 MB · 10,667 triangles · Quad Smart Mesh<br>4K base colour + normal + metallic-roughness<br>65-joint Mixamo skeleton · Skin weights · Y-up, feet at origin, 1 unit tall</div>
+        <div class="downloads">
+          <a class="btn primary" href="models/chu-bunny-rigged-pbr.glb" download>Download GLB</a>
+          <a class="btn" href="models/chu-bunny-rigged-pbr.fbx" download>Download FBX</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="models/chu-bike-pbr-preview.png" alt="Chu bike 3D model preview: cream disc wheels, red wedge panels, bunny logo">
+      <div class="body">
+        <h2>The Bike — PBR</h2>
+        <p>Futuristic streamlined motorcycle: large solid cream disc wheels, red-orange aerodynamic wedge chassis, bunny logo on the side panel.</p>
+        <div class="spec">GLB 18.9 MB · 9,766 triangles · Quad Smart Mesh<br>4K base colour + normal + metallic-roughness<br>Single mesh · Y-up, centred, 1 unit long</div>
+        <div class="downloads">
+          <a class="btn primary" href="models/chu-bike-pbr.glb" download>Download GLB</a>
+          <a class="btn" href="models/chu-bike-pbr.fbx" download>Download FBX</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">KIKO USAGI CHU! production hub · Models generated in Tripo Studio, PBR and Mixamo rig applied 26 Dec 2026 · <a href="index.html" style="color:var(--pink)">Back to the hub</a></div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { clone as skeletonClone } from 'three/addons/utils/SkeletonUtils.js';
+
+const stage = document.getElementById('stage');
+const status = document.getElementById('status');
+const loading = document.getElementById('loading');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+camera.position.set(1.6, 0.9, 2.1);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.38, 0);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.1;
+controls.minDistance = 0.5;
+controls.maxDistance = 8;
+controls.maxPolarAngle = Math.PI * 0.55;
+
+const key = new THREE.DirectionalLight(0xfff2dd, 2.2);
+key.position.set(2.5, 4, 2);
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xf2e8d5, 0x2e312d, 0.55));
+
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(1.7, 64),
+  new THREE.ShadowMaterial({ opacity: 0.28 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+
+function frame(object, pad = 1.25) {
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const radius = Math.max(size.x, size.y, size.z) * 0.5;
+  const dist = radius / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * pad;
+  const dir = new THREE.Vector3(0.85, 0.42, 1).normalize();
+  camera.position.copy(centre).addScaledVector(dir, dist);
+  controls.target.copy(centre);
+  controls.update();
+}
+
+const loader = new GLTFLoader();
+const groups = { both: new THREE.Group(), bike: new THREE.Group(), chu: new THREE.Group() };
+Object.values(groups).forEach(g => { g.visible = false; scene.add(g); });
+let skeletonHelper = null;
+let loaded = 0;
+
+function prep(root) {
+  root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
+  return root;
+}
+
+function done() {
+  loaded += 1;
+  if (loaded === 2) {
+    loading.remove();
+    status.textContent = 'Loaded · PBR + Mixamo rig';
+    show('both');
+  }
+}
+
+loader.load('models/chu-bike-pbr.glb', gltf => {
+  const bike = prep(gltf.scene);
+  // Bike is centred on origin, 1 unit long, 0.375 tall: lift so wheels sit on the ground.
+  bike.position.y = 0.188;
+  const bikeSolo = bike.clone(true);
+  groups.bike.add(bikeSolo);
+  const bikeBoth = bike.clone(true);
+  bikeBoth.position.set(-0.18, 0.188, 0);
+  groups.both.add(bikeBoth);
+  done();
+}, undefined, err => { status.textContent = 'Bike failed to load'; console.error(err); });
+
+loader.load('models/chu-bunny-rigged-pbr.glb', gltf => {
+  const chu = prep(gltf.scene);
+  // Chu is 1 unit tall with feet at origin. Solo view keeps full height;
+  // in the pair view he stands beside the bike at riding scale.
+  groups.chu.add(chu);
+  skeletonHelper = new THREE.SkeletonHelper(chu);
+  skeletonHelper.visible = false;
+  groups.chu.add(skeletonHelper);
+  const chuBoth = prep(skeletonClone(gltf.scene));
+  chuBoth.scale.setScalar(0.78);
+  chuBoth.position.set(0.62, 0, 0.28);
+  chuBoth.rotation.y = -0.5;
+  groups.both.add(chuBoth);
+  done();
+}, undefined, err => { status.textContent = 'Chu failed to load'; console.error(err); });
+
+const viewButtons = [...document.querySelectorAll('[data-view]')];
+function show(view) {
+  Object.entries(groups).forEach(([name, g]) => { g.visible = name === view; });
+  viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  if (groups[view].children.length) frame(groups[view]);
+}
+viewButtons.forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+
+const skeletonBtn = document.getElementById('skeletonBtn');
+skeletonBtn.addEventListener('click', () => {
+  const on = skeletonBtn.getAttribute('aria-pressed') !== 'true';
+  skeletonBtn.setAttribute('aria-pressed', String(on));
+  if (skeletonHelper) skeletonHelper.visible = on;
+  if (on) show('chu');
+});
+
+const spinBtn = document.getElementById('spinBtn');
+spinBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.setAttribute('aria-pressed', String(controls.autoRotate));
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ Prepared for transfer to another AI (ChatGPT Astra) to develop a game from this 
 - GitHub Pages site (same content, submenus Show / Opening / Production / Make): https://creative-innovation-labs-bmc.github.io/kiko-usagi-chu/
 - GitHub repo: https://github.com/creative-innovation-labs-bmc/kiko-usagi-chu
 - Remake pack v3 (permanent GitHub Release, never expires): https://github.com/creative-innovation-labs-bmc/kiko-usagi-chu/releases/download/pack-v3-cast/kiko-usagi-chu-remake-pack-v3-cast-2026-12-21.zip
-  - 48 MB, 29 files: refs 01–19 (storyboards, transform staging, cockpit scale lock, Chu/bike/suit turnarounds, key art, Part 2 board, ramp frame, Ume sheet, cast heights, Kuro/Ponta/Mugi sheets), docs (project map, production pack, Part 2 prompt, OP plan), README-REMAKE.md.
+  - 48 MB, 29 files: refs 01–19 (storyboards, transform staging, cockpit scale lock, Nani/bike/suit turnarounds, key art, Part 2 board, ramp frame, Ume sheet, cast heights, Kuro/Ponta/Mugi sheets), docs (project map, production pack, Part 2 prompt, OP plan), README-REMAKE.md.
 
 ## The world
 
@@ -16,7 +16,7 @@ Prepared for transfer to another AI (ChatGPT Astra) to develop a game from this 
 - Tone: cute hero, serious groove. Comedy from scale and timing, heart from small kindnesses. Conflict is never between friends: it is the clock, the weather and the city.
 - Core fantasy: a tiny bunny courier rides an angular red wedge bike with huge enclosed disc wheels, launches off a ramp, and the bike transforms around him into a mecha suit for the delivery run. Fast, cool, readable. No slow motion.
 - Story engine: parcels delivered against the clock to neighbourhood regulars. Part 1 is the ride and ramp launch. Part 2 is the Burst Wrap transform, superhero landing, run to camera, small parcel delivered to Ume, silent watch-tap (you are late), silent apology, she softens and beckons him in, hard cut to ramen with a crane-up pull-out. Zero spoken dialogue in Part 2: silent beats and foley only.
-- Music: Fooch adds his own. Animation/game audio rule: foley and sound effects only, no score baked in. Chu saying "Chu!" is allowed.
+- Music: Fooch adds his own. Animation/game audio rule: foley and sound effects only, no score baked in. Nani saying "Chu!" is allowed.
 
 ## Naming
 
@@ -28,10 +28,12 @@ Prepared for transfer to another AI (ChatGPT Astra) to develop a game from this 
 
 ## Characters (all friends, no rival)
 
-Locked heights: Mugi 56 cm, Kuro 68 cm (wingspan 132 cm), Ponta 76 cm, Chu 82 cm body / ears to 118 cm, Ume 88 cm head / bun to 100 cm.
+Nani Hops is the character in the game and anime. Chu Bunny is Fooch's assistant, a separate person; do not merge them. Nani still says "Chu!" and the project title stays KIKO USAGI CHU!.
 
-- **Chu** — bunny courier and mecha pilot. Cute bunny proportions, never tall or humanoid. Baseball cap always forwards, round glasses, cream pilot jacket over black t-shirt. Face always visible; in suit mode he sits full-body in an open chest cockpit, never head-only, never merged into the torso.
-- **Ume** — tiny elderly human Japanese grandmother (human face, nose, chin, lips, ears, hands, wrinkled skin; no muzzle, whiskers, fur, animal ears or tail). Huge silver-grey bun, red hairpin, round spectacles, indigo floral apron over cream blouse, dark trousers, house slippers, cane in left hand, wristwatch on right wrist. Sour then warm: taps her watch when Chu is late, then feeds him ramen. Her house is under the expressway by the canal: warm glowing windows, tiled roof, persimmon tree, laundry line, bicycle, garden gate, delivery box.
+Locked heights: Mugi 56 cm, Kuro 68 cm (wingspan 132 cm), Ponta 76 cm, Nani 82 cm body / ears to 118 cm, Ume 88 cm head / bun to 100 cm.
+
+- **Nani Hops** — bunny courier and mecha pilot. Cute bunny proportions, never tall or humanoid. Baseball cap always forwards, round glasses, cream pilot jacket over black t-shirt. Face always visible; in suit mode he sits full-body in an open chest cockpit, never head-only, never merged into the torso.
+- **Ume** — tiny elderly human Japanese grandmother (human face, nose, chin, lips, ears, hands, wrinkled skin; no muzzle, whiskers, fur, animal ears or tail). Huge silver-grey bun, red hairpin, round spectacles, indigo floral apron over cream blouse, dark trousers, house slippers, cane in left hand, wristwatch on right wrist. Sour then warm: taps her watch when Nani is late, then feeds him ramen. Her house is under the expressway by the canal: warm glowing windows, tiled roof, persimmon tree, laundry line, bicycle, garden gate, delivery box.
 - **Kuro** — crow friend and scout, 68 cm, wingspan 132 cm. Sheet 05-C. Minor accepted quibble: folded wings sit inside jacket sleeves in main views.
 - **Ponta** — tanuki postmaster dispatcher, 76 cm. Sheet 06-C. Minor accepted quibble: satchel hidden behind tail in back view.
 - **Mugi** — kitten mechanic, 56 cm, big wrench. Sheet 07-C.
@@ -40,8 +42,8 @@ Locked heights: Mugi 56 cm, Kuro 68 cm (wingspan 132 cm), Ponta 76 cm, Chu 82 cm
 
 - Bike A: angular red wedge, huge fully enclosed disc wheels, cream discs, red side panels, bunny emblem, 01 marking, long, low, feet-forward.
 - No fin. No normal motorcycle parts: no spokes, forks, fuel tank, stepped seat, swingarm, clip-ons, exhaust, chain or mirrors.
-- Chu's size on the bike is correct as drawn. Do not enlarge Chu or shrink the bike. No Hulkbuster scale.
-- Transformation is the **Burst Wrap**: launch, bike bursts into chunks, chunks spiral around Chu in a cyclone wrap, slam in and lock, superhero three-point landing. One beat, very fast, Chu never stops moving forward.
+- Nani's size on the bike is correct as drawn. Do not enlarge Nani or shrink the bike. No Hulkbuster scale.
+- Transformation is the **Burst Wrap**: launch, bike bursts into chunks, chunks spiral around Nani in a cyclone wrap, slam in and lock, superhero three-point landing. One beat, very fast, Nani never stops moving forward.
 - The suit retains the bike's whole mass. No duplicated discs, extra hands or limbs, floating parts presented as finished mechanics, or vanishing components.
 - Reference sheets are on exact background #373A36 at 2048x1152. Riding scale lock is the pose/cockpit sheet. The earlier riding turnaround is wrong-scale and excluded from references, as are the Hulkbuster sheet, cute-proportions suit sheet and 360 spec v1.
 
@@ -57,8 +59,8 @@ Locked heights: Mugi 56 cm, Kuro 68 cm (wingspan 132 cm), Ponta 76 cm, Chu 82 cm
 - Core loop suggestion: ride, launch, Burst Wrap, deliver against the clock. Bike mode for speed and route choice, suit mode for obstacles, parcel handling and landing spots.
 - Cast roles map to game systems: Kuro scouts routes, Ponta dispatches jobs, Mugi repairs and upgrades, Ume is the heart checkpoint (late equals watch tap, deliver well equals ramen).
 - Antagonists are systems, not characters: countdown, rain-slick roads, traffic, closing gates, fragile parcels.
-- Keep Chu cute and small against a big city and a big machine. Scale comedy is the brand.
-- Related existing work: EGO STRIKER 4P, a 4-player anime football web game design with a Usagi Chu roster option (Chu, Mugi, Kuro, Ponta, Ume in football kits, more humanoid allowed there only), mobile and tablet first, playable on iPhone 11/12, broadcast 3D angle. Design notes live with Fooch; ask before assuming it merges with this game.
+- Keep Nani cute and small against a big city and a big machine. Scale comedy is the brand.
+- Related existing work: EGO STRIKER 4P, a 4-player anime football web game design with a Usagi Nani roster option (Nani, Mugi, Kuro, Ponta, Ume in football kits, more humanoid allowed there only), mobile and tablet first, playable on iPhone 11/12, broadcast 3D angle. Design notes live with Fooch; ask before assuming it merges with this game.
 
 ## Working rules for whoever builds next
 
